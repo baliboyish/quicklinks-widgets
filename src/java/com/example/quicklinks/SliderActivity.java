@@ -1,6 +1,7 @@
 package com.example.quicklinks;
 
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.media.AudioManager;
@@ -20,6 +21,7 @@ import android.widget.TextView;
 public class SliderActivity extends Activity {
 
     public static final String EXTRA_STREAM = "stream";
+    public static final String EXTRA_WIDGET_ID = "widget_id";
 
     private AudioManager audio;
     private int stream;
@@ -64,9 +66,29 @@ public class SliderActivity extends Activity {
         title.setText(music ? "Media Volume" : "Ring Volume");
         valueLabel = findViewById(R.id.slider_value);
 
+        // Follow the Beauty Calendar instance that opened this panel
+        // (C1, v1.9.1): a Dark-themed widget gets the dark palette; a
+        // Cream or unknown instance keeps the original Cream rendering.
+        int widgetId = getIntent().getIntExtra(EXTRA_WIDGET_ID,
+                AppWidgetManager.INVALID_APPWIDGET_ID);
+        boolean dark = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
+                && WidgetTheme.THEME_DARK.equals(WidgetTheme.getTheme(this, widgetId));
+        if (dark) {
+            findViewById(R.id.slider_card).setBackgroundResource(R.drawable.panel_bg_dark);
+            title.setTextColor(0xFFF3EEE3);
+            valueLabel.setTextColor(0xFFA79E8F);
+        }
+
         SeekBar bar = findViewById(R.id.slider_bar);
         int tint = music ? 0xFF35C25C : 0xFFF0764F;
-        bar.setProgressTintList(ColorStateList.valueOf(tint));
+        if (dark) {
+            // The dark pb_* layer-lists already carry the right track
+            // and fill colours; only the thumb still takes the tint.
+            bar.setProgressDrawable(getDrawable(music
+                    ? R.drawable.pb_media_dark : R.drawable.pb_ring_dark));
+        } else {
+            bar.setProgressTintList(ColorStateList.valueOf(tint));
+        }
         bar.setThumbTintList(ColorStateList.valueOf(tint));
 
         final int max = audio.getStreamMaxVolume(stream);

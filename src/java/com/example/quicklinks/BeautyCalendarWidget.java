@@ -17,6 +17,8 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.CalendarContract;
 import android.provider.Settings;
 import android.widget.RemoteViews;
@@ -44,6 +46,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
     public static final String ACTION_TOGGLE_BT = "com.example.quicklinks.TOGGLE_BT";
     public static final String ACTION_TOGGLE_TORCH = "com.example.quicklinks.TOGGLE_TORCH";
     public static final String ACTION_REFRESH = "com.example.quicklinks.CAL_REFRESH";
+    public static final String ACTION_RESET = "com.example.quicklinks.CAL_RESET";
 
     private static final String PREFS = "beauty_cal";
     private static final String KEY_OFFSET = "month_offset";
@@ -51,6 +54,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        ensureTorchCallback(context);
         for (int id : ids) {
             manager.updateAppWidget(id, buildViews(context, id));
         }
@@ -58,11 +62,32 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        ensureTorchCallback(context);
         String action = intent.getAction();
         if (ACTION_PREV.equals(action) || ACTION_NEXT.equals(action)) {
             SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            int offset = prefs.getInt(KEY_OFFSET, 0) + (ACTION_PREV.equals(action) ? -1 : 1);
-            prefs.edit().putInt(KEY_OFFSET, offset).apply();
+            int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
+                    AppWidgetManager.INVALID_APPWIDGET_ID);
+            int delta = ACTION_PREV.equals(action) ? -1 : 1;
+            if (id != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                // Per-instance month offset (v1.9.1): each calendar
+                // instance browses months independently; the tapped
+                // instance's own key moves.
+                prefs.edit().putInt(offsetKey(id), getOffset(prefs, id) + delta).apply();
+            } else {
+                int offset = prefs.getInt(KEY_OFFSET, 0) + delta;
+                prefs.edit().putInt(KEY_OFFSET, offset).apply();
+            }
+            refreshAll(context);
+        } else if (ACTION_RESET.equals(action)) {
+            // "This month" (v1.9.1): back to the current month for the
+            // tapped instance only.
+            int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,
+                    AppWidgetManager.INVALID_APPWIDGET_ID);
+            if (id != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                        .edit().putInt(offsetKey(id), 0).apply();
+            }
             refreshAll(context);
         } else if (ACTION_TOGGLE_WIFI.equals(action)) {
             // Safety net (v1.8.0): if the legacy toggle is blocked, open
@@ -71,17 +96,23 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
                 openWifiPanel(context);
             }
             refreshAll(context);
+            scheduleSettleRefresh(context);
         } else if (ACTION_TOGGLE_BT.equals(action)) {
             if (!toggleBluetooth(context)) {
                 openBluetoothSettings(context);
             }
             refreshAll(context);
+            scheduleSettleRefresh(context);
         } else if (ACTION_TOGGLE_TORCH.equals(action)) {
             toggleTorch(context);
             refreshAll(context);
+            scheduleSettleRefresh(context);
         } else if (ACTION_REFRESH.equals(action)
                 || WifiManager.WIFI_STATE_CHANGED_ACTION.equals(action)
-                || BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)) {
+                || BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)
+                || Intent.ACTION_DATE_CHANGED.equals(action)
+                || Intent.ACTION_TIME_CHANGED.equals(action)
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             refreshAll(context);
         } else {
             super.onReceive(context, intent);
@@ -93,6 +124,94 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         int[] ids = manager.getAppWidgetIds(new ComponentName(context, BeautyCalendarWidget.class));
         for (int id : ids) {
             manager.updateAppWidget(id, buildViews(context, id));
+        }
+    }
+
+    // ------------------------------------------------- v1.9.1 helpers
+
+    private static String offsetKey(int appWidgetId) {
+        return KEY_OFFSET + ":" + appWidgetId;
+    }
+
+    // Per-instance month offset with migration fallback: an instance
+    // that has never stored its own key inherits the legacy global
+    // offset, so existing widgets keep showing the month they showed.
+    private int getOffset(SharedPreferences prefs, int appWidgetId) {
+        if (prefs.contains(offsetKey(appWidgetId))) {
+            return prefs.getInt(offsetKey(appWidgetId), 0);
+        }
+        return prefs.getInt(KEY_OFFSET, 0);
+    }
+
+    private static final Handler SETTLE_HANDLER = new Handler(Looper.getMainLooper());
+
+    // The legacy toggles return as soon as the radio STARTS changing,
+    // and the state-change broadcasts that would correct the tile are
+    // not exempt from the Android 8+ implicit-broadcast restrictions —
+    // so re-render twice shortly after a toggle and let the tile
+    // settle on the radio's real state (F1, v1.9.1).
+    private void scheduleSettleRefresh(final Context context) {
+        final Context app = context.getApplicationContext();
+        Runnable settle = new Runnable() {
+            @Override
+            public void run() {
+                refreshAll(app);
+            }
+        };
+        SETTLE_HANDLER.postDelayed(settle, 700);
+        SETTLE_HANDLER.postDelayed(settle, 1800);
+    }
+
+    private static boolean torchCallbackRegistered = false;
+    private static String rearCameraId = null;
+
+    // Keep KEY_TORCH honest (F2, v1.9.1): if the torch is changed
+    // outside the widget (e.g. the phone's Quick Settings), the tile
+    // used to keep showing the stale prefs state. A CameraManager
+    // torch callback mirrors the rear camera's real torch state into
+    // prefs and re-renders. Registered once per process, guarded.
+    private void ensureTorchCallback(Context context) {
+        if (torchCallbackRegistered) {
+            return;
+        }
+        try {
+            final Context app = context.getApplicationContext();
+            CameraManager cm = (CameraManager) app.getSystemService(Context.CAMERA_SERVICE);
+            if (cm == null) {
+                return;
+            }
+            String rear = null;
+            for (String id : cm.getCameraIdList()) {
+                CameraCharacteristics cc = cm.getCameraCharacteristics(id);
+                Integer facing = cc.get(CameraCharacteristics.LENS_FACING);
+                Boolean flash = cc.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+                if (facing != null && facing == CameraCharacteristics.LENS_FACING_BACK
+                        && flash != null && flash) {
+                    rear = id;
+                    break;
+                }
+            }
+            if (rear == null) {
+                return;
+            }
+            rearCameraId = rear;
+            cm.registerTorchCallback(new CameraManager.TorchCallback() {
+                @Override
+                public void onTorchModeChanged(String cameraId, boolean enabled) {
+                    if (rearCameraId != null && rearCameraId.equals(cameraId)) {
+                        app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                                .edit().putBoolean(KEY_TORCH, enabled).apply();
+                        refreshAll(app);
+                    }
+                }
+
+                @Override
+                public void onTorchModeUnavailable(String cameraId) {}
+            }, new Handler(Looper.getMainLooper()));
+            torchCallbackRegistered = true;
+        } catch (Exception ignored) {
+            // No usable camera/torch on this device: the prefs flag
+            // remains the only state source, exactly as before.
         }
     }
 
@@ -110,7 +229,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         int sundayColor = dark ? 0xFFEE6C4A : 0xFFE05237;
         RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        int offset = prefs.getInt(KEY_OFFSET, 0);
+        int offset = getOffset(prefs, appWidgetId);
 
         Calendar shown = Calendar.getInstance();
         shown.add(Calendar.MONTH, offset);
@@ -230,16 +349,37 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
                     percent(am, AudioManager.STREAM_MUSIC), false);
             views.setProgressBar(R.id.bar_ring, 100,
                     percent(am, AudioManager.STREAM_RING), false);
+            // Mute glyphs (C3, v1.9.1): at level 0 the row shows the
+            // crossed-out icon that shipped unused since v1.0.
+            views.setImageViewResource(R.id.img_volume,
+                    am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
+                            ? (dark ? R.drawable.icon_volume_off_dark
+                                    : R.drawable.icon_volume_off)
+                            : (dark ? R.drawable.icon_volume_dark
+                                    : R.drawable.icon_volume));
+            views.setImageViewResource(R.id.img_ring,
+                    am.getStreamVolume(AudioManager.STREAM_RING) == 0
+                            ? (dark ? R.drawable.icon_bell_off_dark
+                                    : R.drawable.icon_bell_off)
+                            : (dark ? R.drawable.icon_bell_dark
+                                    : R.drawable.icon_bell));
         }
 
-        // Click wiring
-        views.setOnClickPendingIntent(R.id.btn_prev, broadcast(context, ACTION_PREV, 1));
-        views.setOnClickPendingIntent(R.id.btn_next, broadcast(context, ACTION_NEXT, 2));
+        // Click wiring. Prev/next/reset carry the instance id: each
+        // calendar instance has its own month offset (v1.9.1).
+        views.setOnClickPendingIntent(R.id.btn_prev,
+                broadcastForInstance(context, ACTION_PREV, 1, appWidgetId));
+        views.setOnClickPendingIntent(R.id.btn_next,
+                broadcastForInstance(context, ACTION_NEXT, 2, appWidgetId));
+        views.setOnClickPendingIntent(R.id.btn_reset,
+                broadcastForInstance(context, ACTION_RESET, 8, appWidgetId));
         views.setOnClickPendingIntent(R.id.tile_wifi, broadcast(context, ACTION_TOGGLE_WIFI, 3));
         views.setOnClickPendingIntent(R.id.tile_bt, broadcast(context, ACTION_TOGGLE_BT, 4));
         views.setOnClickPendingIntent(R.id.tile_torch, broadcast(context, ACTION_TOGGLE_TORCH, 5));
-        views.setOnClickPendingIntent(R.id.row_volume, sliderIntent(context, AudioManager.STREAM_MUSIC, 6));
-        views.setOnClickPendingIntent(R.id.row_ring, sliderIntent(context, AudioManager.STREAM_RING, 7));
+        views.setOnClickPendingIntent(R.id.row_volume,
+                sliderIntent(context, AudioManager.STREAM_MUSIC, 6, appWidgetId));
+        views.setOnClickPendingIntent(R.id.row_ring,
+                sliderIntent(context, AudioManager.STREAM_RING, 7, appWidgetId));
         return views;
     }
 
@@ -263,11 +403,25 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         return PendingIntent.getBroadcast(context, code, intent, flags());
     }
 
-    private PendingIntent sliderIntent(Context context, int stream, int code) {
+    // Instance-carrying broadcast: the intent extra holds the id, and
+    // the request code must carry it too — PendingIntent identity
+    // ignores extras, so a shared code would make every instance
+    // overwrite the same PendingIntent.
+    private PendingIntent broadcastForInstance(Context context, String action,
+                                               int code, int appWidgetId) {
+        Intent intent = new Intent(context, BeautyCalendarWidget.class);
+        intent.setAction(action);
+        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
+        return PendingIntent.getBroadcast(context, code + appWidgetId * 16, intent, flags());
+    }
+
+    private PendingIntent sliderIntent(Context context, int stream, int code, int appWidgetId) {
         Intent intent = new Intent(context, SliderActivity.class);
         intent.putExtra(SliderActivity.EXTRA_STREAM, stream);
+        // The slider follows this instance's theme (C1, v1.9.1).
+        intent.putExtra(SliderActivity.EXTRA_WIDGET_ID, appWidgetId);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        return PendingIntent.getActivity(context, code, intent, flags());
+        return PendingIntent.getActivity(context, code + appWidgetId * 16, intent, flags());
     }
 
     // -------------------------------------------------------------- events

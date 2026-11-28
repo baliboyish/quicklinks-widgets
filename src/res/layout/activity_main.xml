@@ -35,6 +35,9 @@
         <include layout="@layout/preview_calendar" android:layout_width="match_parent" android:layout_height="248dp" android:layout_marginTop="16dp" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Beauty Calendar — real toggles + drag sliders" android:textColor="#7A7264" android:textSize="11sp" />
 
+        <include layout="@layout/widget_layout_tools" android:layout_width="match_parent" android:layout_height="118dp" android:layout_marginTop="16dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Quick Tools — strip (4x1), your everyday apps" android:textColor="#7A7264" android:textSize="11sp" />
+
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="How to use" android:textColor="#2B2620" android:textSize="17sp" android:textStyle="bold" />
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp">
