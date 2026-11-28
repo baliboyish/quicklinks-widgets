@@ -1,8 +1,10 @@
-# Quicklinks — AI Assistant & Beauty Calendar Widgets
+# Quicklinks — AI Assistant, Beauty Calendar & Quick Tools Widgets
 
-Three Android home-screen widgets in one tiny app, designed and built entirely on a phone with [Termux](https://termux.dev) — no PC, no Android Studio.
+Four Android home-screen widgets in one tiny app, designed and built entirely on a phone with [Termux](https://termux.dev) — no PC, no Android Studio.
 
 **Designed by [@baliboyish](https://github.com/baliboyish) · Built with Muse AI × CopyPaste Department**
+
+**Current release: v1.9.0** — Cream theme by default, with a per-widget **Dark theme** you can flip from inside the app.
 
 ## The widgets
 
@@ -13,9 +15,16 @@ Five cards that open the native apps (with a web fallback if an app isn't instal
 The slim edition: icons, names, taglines, and one accent line per card, in a single row. (Gemini carries a tiny extra "Search" line, because of course it does.)
 
 ### 3. Beauty Calendar
-A real month calendar (month arrows, today pill, event dots from your calendar after a one-time permission tap) plus **Quick Controls**:
-- **Real one-tap Wi-Fi, Bluetooth and flashlight toggles** — not shortcuts to settings, actual toggles
+A real month calendar (month arrows, today pill, event dots from your calendar after a one-time permission tap, plus a summary line counting the month's event days) plus **Quick Controls**:
+- **Real one-tap Wi-Fi, Bluetooth and flashlight toggles** — not shortcuts to settings, actual toggles. If a legacy toggle call ever fails on your device, the tile falls back to opening the system Settings panel instead of silently doing nothing
 - Media & ring volume bars that open a floating panel with a **truly draggable slider** (widgets alone can't receive drag gestures, so a tiny activity does it)
+
+### 4. Quick Tools — Strip (4×1)
+Five everyday shortcuts in one row: **Tailscale, Termux, Poweramp, Outlook, Gmail** — native app if installed, web fallback if not.
+
+## Themes
+
+The default look is **Cream** — warm cream panels, ink text, orange today pill. Since v1.9.0 every placed widget can individually switch to **Dark** (near-black panel, ivory text, same accent colors): open the app, find the **Widget Themes** section, and flip each widget between Cream and Dark. It re-renders in place — no removing and re-adding widgets.
 
 ## The trick that makes the toggles possible
 
@@ -35,7 +44,7 @@ termux-builder build .
 
 Then install `.build/quicklinks-debug.apk`. The project signs with a standard Android **debug** keystore (`debug.keystore`, not included in this repo — drop in your own, or let your builder generate one; `project.yml` expects the usual `androiddebugkey` / `android` defaults).
 
-> Note: phone-side build outputs (`.build/`) are gitignored. The icon PNGs under `src/res/drawable*` are added to this repo as separate uploads — if a few look missing in the file list, they live in the release APK.
+> Note: build outputs (`.build/`, `build/`) are gitignored. The full source is in this repo, including every icon PNG under `src/res/drawable*`.
 
 ## Install (no building)
 
@@ -43,7 +52,7 @@ Grab the APK from [Releases](../../releases), allow "install from unknown source
 
 ## Permissions (and why)
 
-`CHANGE_WIFI_STATE`, `BLUETOOTH`/`BLUETOOTH_ADMIN` — the toggles. `FLASHLIGHT`, `MODIFY_AUDIO_SETTINGS` — torch and volume. `READ_CALENDAR` — only for event dots, requested in-app when you tap the month title; deny it and everything else still works.
+`CHANGE_WIFI_STATE`, `BLUETOOTH`/`BLUETOOTH_ADMIN` — the toggles. `FLASHLIGHT`, `MODIFY_AUDIO_SETTINGS` — torch and volume. `READ_CALENDAR` — only for event dots and the event-days summary, requested in-app when you tap the month title; deny it and everything else still works.
 
 ---
 *Born as an "ide gabut" (a random idle idea) on 25 October 2026, live on a home screen the same day.*

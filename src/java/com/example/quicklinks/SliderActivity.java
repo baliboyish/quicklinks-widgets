@@ -65,7 +65,7 @@ public class SliderActivity extends Activity {
         valueLabel = findViewById(R.id.slider_value);
 
         SeekBar bar = findViewById(R.id.slider_bar);
-        int tint = music ? 0xFF2DD4BF : 0xFFE879F9;
+        int tint = music ? 0xFF35C25C : 0xFFF0764F;
         bar.setProgressTintList(ColorStateList.valueOf(tint));
         bar.setThumbTintList(ColorStateList.valueOf(tint));
 

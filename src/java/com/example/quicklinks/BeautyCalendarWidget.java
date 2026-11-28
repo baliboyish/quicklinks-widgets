@@ -18,6 +18,7 @@ import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.CalendarContract;
+import android.provider.Settings;
 import android.widget.RemoteViews;
 
 import java.text.SimpleDateFormat;
@@ -51,7 +52,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
         for (int id : ids) {
-            manager.updateAppWidget(id, buildViews(context));
+            manager.updateAppWidget(id, buildViews(context, id));
         }
     }
 
@@ -64,10 +65,16 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             prefs.edit().putInt(KEY_OFFSET, offset).apply();
             refreshAll(context);
         } else if (ACTION_TOGGLE_WIFI.equals(action)) {
-            toggleWifi(context);
+            // Safety net (v1.8.0): if the legacy toggle is blocked, open
+            // the system connectivity panel instead of failing silently.
+            if (!toggleWifi(context)) {
+                openWifiPanel(context);
+            }
             refreshAll(context);
         } else if (ACTION_TOGGLE_BT.equals(action)) {
-            toggleBluetooth(context);
+            if (!toggleBluetooth(context)) {
+                openBluetoothSettings(context);
+            }
             refreshAll(context);
         } else if (ACTION_TOGGLE_TORCH.equals(action)) {
             toggleTorch(context);
@@ -85,14 +92,23 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         int[] ids = manager.getAppWidgetIds(new ComponentName(context, BeautyCalendarWidget.class));
         for (int id : ids) {
-            manager.updateAppWidget(id, buildViews(context));
+            manager.updateAppWidget(id, buildViews(context, id));
         }
     }
 
     // ------------------------------------------------------------------ UI
 
-    private RemoteViews buildViews(Context context) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_calendar);
+    private RemoteViews buildViews(Context context, int appWidgetId) {
+        // Per-widget theme (scaffolding v1.8.0, Dark live v1.9.0): the
+        // stored theme picks the layout variant and the Java-painted
+        // colours below. Anything but "dark" renders Cream Mock,
+        // byte-for-byte the v1.6–v1.8 behaviour.
+        String theme = WidgetTheme.getTheme(context, appWidgetId);
+        boolean dark = WidgetTheme.THEME_DARK.equals(theme);
+        int layoutRes = dark ? R.layout.widget_calendar_dark : R.layout.widget_calendar;
+        int inkColor = dark ? 0xFFF3EEE3 : 0xFF2B2620;
+        int sundayColor = dark ? 0xFFEE6C4A : 0xFFE05237;
+        RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         int offset = prefs.getInt(KEY_OFFSET, 0);
 
@@ -103,6 +119,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
 
         views.setTextViewText(R.id.txt_month,
                 new SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(shown.getTime()));
+        views.setTextColor(R.id.txt_month, inkColor);
 
         Calendar first = (Calendar) shown.clone();
         first.set(Calendar.DAY_OF_MONTH, 1);
@@ -133,7 +150,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
                 views.setTextColor(dayId, 0xFFFFFFFF);
             } else {
                 views.setInt(dayId, "setBackgroundResource", 0);
-                views.setTextColor(dayId, isSunday ? 0xFFF87171 : 0xFFE5E7EB);
+                views.setTextColor(dayId, isSunday ? sundayColor : inkColor);
             }
             views.setViewVisibility(dotId,
                     eventDays.contains(dayNum) ? android.view.View.VISIBLE : android.view.View.GONE);
@@ -143,6 +160,21 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         // permission first (needed for the event dots).
         boolean hasCalPerm = context.checkSelfPermission("android.permission.READ_CALENDAR")
                 == PackageManager.PERMISSION_GRANTED;
+
+        // Event-days summary (v1.8.0): how many distinct days in the
+        // displayed month carry at least one event — the same
+        // Instances-based set that drives the dots, so recurring events
+        // count. Only shown with the calendar permission; without it the
+        // set is empty and a "No events" line would be a lie.
+        if (hasCalPerm) {
+            int n = eventDays.size();
+            views.setTextViewText(R.id.txt_event_summary,
+                    n == 0 ? "No events"
+                            : (n == 1 ? "1 event day" : n + " event days"));
+            views.setViewVisibility(R.id.txt_event_summary, android.view.View.VISIBLE);
+        } else {
+            views.setViewVisibility(R.id.txt_event_summary, android.view.View.GONE);
+        }
         if (hasCalPerm) {
             Intent open = new Intent(Intent.ACTION_VIEW);
             open.setData(Uri.parse("content://com.android.calendar/time/"
@@ -164,10 +196,13 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         if (wm != null) {
             try { wifiOn = wm.isWifiEnabled(); } catch (Exception ignored) {}
         }
+        int tileOffRes = dark ? R.drawable.tile_off_dark : R.drawable.tile_off;
         views.setInt(R.id.tile_wifi, "setBackgroundResource",
-                wifiOn ? R.drawable.tile_wifi_on : R.drawable.tile_off);
+                wifiOn ? R.drawable.tile_wifi_on : tileOffRes);
         views.setImageViewResource(R.id.img_wifi,
-                wifiOn ? R.drawable.icon_wifi : R.drawable.icon_wifi_off);
+                wifiOn ? R.drawable.icon_wifi
+                        : (dark ? R.drawable.icon_wifi_off_dark
+                                : R.drawable.icon_wifi_off));
 
         boolean btOn = false;
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
@@ -175,15 +210,19 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             try { btOn = adapter.isEnabled(); } catch (Exception ignored) {}
         }
         views.setInt(R.id.tile_bt, "setBackgroundResource",
-                btOn ? R.drawable.tile_bt_on : R.drawable.tile_off);
+                btOn ? R.drawable.tile_bt_on : tileOffRes);
         views.setImageViewResource(R.id.img_bt,
-                btOn ? R.drawable.icon_bluetooth : R.drawable.icon_bluetooth_off);
+                btOn ? R.drawable.icon_bluetooth
+                        : (dark ? R.drawable.icon_bluetooth_off_dark
+                                : R.drawable.icon_bluetooth_off));
 
         boolean torchOn = prefs.getBoolean(KEY_TORCH, false);
         views.setInt(R.id.tile_torch, "setBackgroundResource",
-                torchOn ? R.drawable.tile_torch_on : R.drawable.tile_off);
+                torchOn ? R.drawable.tile_torch_on : tileOffRes);
         views.setImageViewResource(R.id.img_torch,
-                torchOn ? R.drawable.icon_torch : R.drawable.icon_torch_off);
+                torchOn ? R.drawable.icon_torch
+                        : (dark ? R.drawable.icon_torch_off_dark
+                                : R.drawable.icon_torch_off));
 
         AudioManager am = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         if (am != null) {
@@ -281,29 +320,69 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
 
     // ------------------------------------------------------------- toggles
 
-    private void toggleWifi(Context context) {
+    // Returns false when the legacy call is unavailable, throws, or
+    // reports failure — the caller then falls back to a system panel
+    // (v1.8.0) instead of the tap silently doing nothing.
+    private boolean toggleWifi(Context context) {
         try {
             WifiManager wm = (WifiManager) context.getApplicationContext()
                     .getSystemService(Context.WIFI_SERVICE);
-            if (wm != null) {
-                // Legal because the app targets API 28 (blocked at 29+).
-                wm.setWifiEnabled(!wm.isWifiEnabled());
+            if (wm == null) {
+                return false;
             }
-        } catch (Exception ignored) {}
+            // Legal because the app targets API 28 (blocked at 29+).
+            return wm.setWifiEnabled(!wm.isWifiEnabled());
+        } catch (Exception e) {
+            return false;
+        }
     }
 
-    private void toggleBluetooth(Context context) {
+    private boolean toggleBluetooth(Context context) {
         try {
             BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
-            if (adapter != null) {
-                // Legal because the app targets API 28 (blocked at 33+).
-                if (adapter.isEnabled()) {
-                    adapter.disable();
-                } else {
-                    adapter.enable();
-                }
+            if (adapter == null) {
+                return false;
             }
-        } catch (Exception ignored) {}
+            // Legal because the app targets API 28 (blocked at 33+).
+            if (adapter.isEnabled()) {
+                return adapter.disable();
+            } else {
+                return adapter.enable();
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // ------------------------------------------------- panel fallbacks
+
+    private void openWifiPanel(Context context) {
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= 29) {
+            // Settings.Panel.ACTION_INTERNET_CONNECTIVITY. The Panel
+            // class only exists on API 29+ and this app compiles against
+            // the API 28 jar, so use the documented action string.
+            intent = new Intent("android.settings.panel.action.INTERNET_CONNECTIVITY");
+        } else {
+            intent = new Intent(Settings.ACTION_WIFI_SETTINGS);
+        }
+        launchPanel(context, intent, 50);
+    }
+
+    private void openBluetoothSettings(Context context) {
+        // There is no Bluetooth Settings.Panel action; the Bluetooth
+        // settings screen is the fallback.
+        launchPanel(context, new Intent(Settings.ACTION_BLUETOOTH_SETTINGS), 51);
+    }
+
+    private void launchPanel(Context context, Intent intent, int code) {
+        try {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            PendingIntent.getActivity(context, code, intent, flags()).send();
+        } catch (Exception ignored) {
+            // No panel/settings screen on this device: nothing more
+            // the widget can do — the tap simply ends here.
+        }
     }
 
     private void toggleTorch(Context context) {

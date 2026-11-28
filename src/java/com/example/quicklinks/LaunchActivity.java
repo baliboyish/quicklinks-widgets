@@ -14,6 +14,7 @@ public class LaunchActivity extends Activity {
 
         String target = getIntent().getStringExtra("target");
         String pkg = null;
+        String pkg2 = null;
         String url = null;
 
         if ("chatgpt".equals(target)) {
@@ -31,12 +32,29 @@ public class LaunchActivity extends Activity {
         } else if ("gemini".equals(target)) {
             pkg = "com.google.android.apps.bard";
             url = "https://gemini.google.com";
+        } else if ("tailscale".equals(target)) {
+            pkg = "com.tailscale.ipn";
+            url = "https://play.google.com/store/apps/details?id=com.tailscale.ipn";
+        } else if ("termux".equals(target)) {
+            pkg = "com.termux";
+            url = "https://play.google.com/store/apps/details?id=com.termux";
+        } else if ("poweramp".equals(target)) {
+            // Official Poweramp first; the Proxima build second, so the
+            // card works whichever edition is on the phone.
+            pkg = "com.maxmpz.audioplayer";
+            pkg2 = "com.poweramp.v3.proxima";
+            url = "https://play.google.com/store/apps/details?id=com.maxmpz.audioplayer";
+        } else if ("outlook".equals(target)) {
+            pkg = "com.microsoft.office.outlook";
+            url = "https://outlook.live.com/mail/";
+        } else if ("gmail".equals(target)) {
+            pkg = "com.google.android.gm";
+            url = "https://mail.google.com/mail/";
         }
 
         try {
-            Intent launch = (pkg != null)
-                    ? getPackageManager().getLaunchIntentForPackage(pkg)
-                    : null;
+            Intent launch = tryLaunch(pkg);
+            if (launch == null) launch = tryLaunch(pkg2);
             if (launch != null) {
                 launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(launch);
@@ -47,6 +65,15 @@ public class LaunchActivity extends Activity {
             openWeb(url);
         } finally {
             finish();
+        }
+    }
+
+    private Intent tryLaunch(String pkg) {
+        if (pkg == null) return null;
+        try {
+            return getPackageManager().getLaunchIntentForPackage(pkg);
+        } catch (Exception e) {
+            return null;
         }
     }
 

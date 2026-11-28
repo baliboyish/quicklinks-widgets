@@ -1,0 +1,51 @@
+package com.example.quicklinks;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.RemoteViews;
+
+// The "Quick Tools" strip: a 3-card sibling of the AI Assistant strip,
+// launching the user's power apps (Tailscale, Termux, Poweramp). Same
+// tap plumbing as QuickLinksWidget — every card opens LaunchActivity,
+// which resolves the native app at tap time and falls back gracefully.
+public class QuickLinksToolsWidget extends AppWidgetProvider {
+
+    // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0):
+    // same pattern as QuickLinksWidget — the stored per-widget theme
+    // is read at render time; "dark" picks the Dark layout variant,
+    // every other value resolves to the Cream Mock layout.
+    private int getLayoutRes(String theme) {
+        if (WidgetTheme.THEME_DARK.equals(theme)) {
+            return R.layout.widget_layout_tools_dark;
+        }
+        return R.layout.widget_layout_tools;
+    }
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) {
+        for (int id : ids) {
+            String theme = WidgetTheme.getTheme(context, id);
+            RemoteViews v = new RemoteViews(context.getPackageName(),
+                    getLayoutRes(theme));
+            setLink(context, v, R.id.btn_tailscale, "tailscale");
+            setLink(context, v, R.id.btn_termux,    "termux");
+            setLink(context, v, R.id.btn_poweramp,  "poweramp");
+            setLink(context, v, R.id.btn_outlook,   "outlook");
+            setLink(context, v, R.id.btn_gmail,     "gmail");
+            mgr.updateAppWidget(id, v);
+        }
+    }
+
+    private void setLink(Context ctx, RemoteViews v, int viewId, String target) {
+        Intent i = new Intent(ctx, LaunchActivity.class);
+        i.putExtra("target", target);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent pi = PendingIntent.getActivity(
+                ctx, viewId, i,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        v.setOnClickPendingIntent(viewId, pi);
+    }
+}

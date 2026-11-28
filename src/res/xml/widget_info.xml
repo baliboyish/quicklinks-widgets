@@ -5,6 +5,7 @@
 
 
     android:updatePeriodMillis="0"
+    android:label="@string/ai_assistant_label"
     android:initialLayout="@layout/widget_layout"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

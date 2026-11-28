@@ -32,11 +32,11 @@
             android:padding="5dp">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_chatgpt" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="ChatGPT" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                android:text="ChatGPT" android:textColor="#2B2620" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="General" android:textColor="#A7F3D0" android:textSize="9sp" />
+                android:text="General" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Assistant" android:textColor="#A7F3D0" android:textSize="9sp" />
+                android:text="Assistant" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
                 android:background="@drawable/accent_chatgpt" android:text="" />
         </LinearLayout>
@@ -54,11 +54,11 @@
             android:padding="5dp">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_claude" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="Claude" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                android:text="Claude" android:textColor="#2B2620" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Deep" android:textColor="#FED7AA" android:textSize="9sp" />
+                android:text="Deep" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Reasoning" android:textColor="#FED7AA" android:textSize="9sp" />
+                android:text="Reasoning" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
                 android:background="@drawable/accent_claude" android:text="" />
         </LinearLayout>
@@ -76,11 +76,11 @@
             android:padding="5dp">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_deepseek" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="DeepSeek" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                android:text="DeepSeek" android:textColor="#2B2620" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Technical" android:textColor="#BFDBFE" android:textSize="9sp" />
+                android:text="Technical" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Expert" android:textColor="#BFDBFE" android:textSize="9sp" />
+                android:text="Expert" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
                 android:background="@drawable/accent_deepseek" android:text="" />
         </LinearLayout>
@@ -98,11 +98,11 @@
             android:padding="5dp">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_muse" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="Muse AI" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                android:text="Muse AI" android:textColor="#2B2620" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Creative" android:textColor="#E9D5FF" android:textSize="9sp" />
+                android:text="Creative" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Studio" android:textColor="#E9D5FF" android:textSize="9sp" />
+                android:text="Studio" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
                 android:background="@drawable/accent_muse" android:text="" />
         </LinearLayout>
@@ -120,11 +120,11 @@
             android:padding="5dp">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_gemini" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="Gemini" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                android:text="Gemini" android:textColor="#2B2620" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Google AI" android:textColor="#BAE6FD" android:textSize="9sp" />
+                android:text="Google AI" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Search" android:textColor="#E0F2FE" android:textSize="9sp" />
+                android:text="Search" android:textColor="#7A7264" android:textSize="9sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
                 android:background="@drawable/accent_gemini" android:text="" />
         </LinearLayout>

@@ -11,6 +11,12 @@
         <package android:name="com.deepseek.chat" />
         <package android:name="com.facebook.aura" />
         <package android:name="com.google.android.apps.bard" />
+        <package android:name="com.tailscale.ipn" />
+        <package android:name="com.termux" />
+        <package android:name="com.maxmpz.audioplayer" />
+        <package android:name="com.poweramp.v3.proxima" />
+        <package android:name="com.microsoft.office.outlook" />
+        <package android:name="com.google.android.gm" />
     </queries>
 
     <!-- Beauty Calendar Quick Controls. The Wi-Fi/Bluetooth toggles only
@@ -65,27 +71,33 @@
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <receiver android:name=".QuickLinksWidget" android:exported="false">
+        <receiver android:name=".QuickLinksWidget" android:label="@string/ai_assistant_label" android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
 
-        <receiver android:name=".QuickLinksStripWidget" android:exported="false">
+        <receiver android:name=".QuickLinksStripWidget" android:label="@string/ai_strip_label" android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/strip_widget_info" />
         </receiver>
 
-        <receiver android:name=".BeautyCalendarWidget" android:exported="false">
+        <receiver android:name=".BeautyCalendarWidget" android:label="@string/beauty_calendar_label" android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
                 <action android:name="android.bluetooth.adapter.action.STATE_CHANGED" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/calendar_widget_info" />
+        </receiver>
+        <receiver android:name=".QuickLinksToolsWidget" android:label="@string/tools_label" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tools_widget_info" />
         </receiver>
     </application>
 </manifest>

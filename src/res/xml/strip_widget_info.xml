@@ -6,6 +6,7 @@
     android:minWidth="250dp"
     android:minHeight="64dp"
     android:initialLayout="@layout/widget_layout_strip"
+    android:label="@string/ai_strip_label"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

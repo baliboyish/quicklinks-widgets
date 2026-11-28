@@ -6,6 +6,7 @@
     android:minWidth="320dp"
     android:minHeight="180dp"
     android:initialLayout="@layout/widget_calendar"
+    android:label="@string/beauty_calendar_label"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000"
     android:widgetCategory="home_screen" />

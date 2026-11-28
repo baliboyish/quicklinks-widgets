@@ -15,10 +15,28 @@ public class QuickLinksWidget extends AppWidgetProvider {
         return R.layout.widget_layout;
     }
 
+    // Dark-theme counterpart of getLayoutRes(). Subclasses with their
+    // own Cream layout override this too (the strip does).
+    protected int getDarkLayoutRes() {
+        return R.layout.widget_layout_dark;
+    }
+
+    // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0):
+    // the per-widget theme stored via WidgetTheme is read at render
+    // time; "dark" picks the Dark layout variant, every other value
+    // (including unset) resolves to the Cream Mock layout.
+    protected int getLayoutRes(String theme) {
+        if (WidgetTheme.THEME_DARK.equals(theme)) {
+            return getDarkLayoutRes();
+        }
+        return getLayoutRes();
+    }
+
     @Override
     public void onUpdate(Context context, AppWidgetManager mgr, int[] ids) {
         for (int id : ids) {
-            RemoteViews v = new RemoteViews(context.getPackageName(), getLayoutRes());
+            String theme = WidgetTheme.getTheme(context, id);
+            RemoteViews v = new RemoteViews(context.getPackageName(), getLayoutRes(theme));
             setLink(context, v, R.id.btn_chatgpt,  "chatgpt");
             setLink(context, v, R.id.btn_claude,   "claude");
             setLink(context, v, R.id.btn_deepseek, "deepseek");

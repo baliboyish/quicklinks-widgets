@@ -9,4 +9,9 @@ public class QuickLinksStripWidget extends QuickLinksWidget {
     protected int getLayoutRes() {
         return R.layout.widget_layout_strip;
     }
+
+    @Override
+    protected int getDarkLayoutRes() {
+        return R.layout.widget_layout_strip_dark;
+    }
 }

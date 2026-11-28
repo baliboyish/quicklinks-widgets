@@ -1,3 +1,14 @@
 .build/
 .cache/
 .libs/
+
+# Signing keys — never commit
+*.keystore
+
+# Build outputs and intermediates
+build/
+gen/
+*.apk
+*.dex
+classes.jar
+*.flata

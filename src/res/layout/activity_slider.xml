@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Volume"
-            android:textColor="#FFFFFF"
+            android:textColor="#2B2620"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="50%"
-            android:textColor="#9CA3AF"
+            android:textColor="#7A7264"
             android:textSize="12sp" />
 
         <SeekBar
