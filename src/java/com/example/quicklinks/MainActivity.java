@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -15,8 +16,9 @@ import android.widget.TextView;
 // Welcome page (2026-10-25): shows the three widgets in the app's own
 // theme, with short instructions. Since v1.9.0 it also hosts the
 // "Widget Themes" picker: every widget instance currently placed on
-// the home screen gets a Cream / Dark choice, stored per appWidgetId
-// via WidgetTheme and applied immediately by re-rendering that one
+// the home screen gets a theme choice (Cream / Dark, plus Cupertino /
+// Fiesta / Arcade since v1.10.0), stored per appWidgetId via
+// WidgetTheme and applied immediately by re-rendering that one
 // widget — no need to remove and re-add it.
 public class MainActivity extends Activity {
 
@@ -30,6 +32,16 @@ public class MainActivity extends Activity {
 
     private static final int INK = Color.parseColor("#2B2620");
     private static final int MUTED = Color.parseColor("#7A7264");
+
+    // Picker choices, in display order (v1.10.0: five themes).
+    private static final String[] THEME_VALUES = {
+            WidgetTheme.THEME_CREAM, WidgetTheme.THEME_DARK,
+            WidgetTheme.THEME_CUPERTINO, WidgetTheme.THEME_FIESTA,
+            WidgetTheme.THEME_ARCADE
+    };
+    private static final String[] THEME_LABELS = {
+            "Cream", "Dark", "Cupertino", "Fiesta", "Arcade"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,53 +105,65 @@ public class MainActivity extends Activity {
         name.setTextSize(14);
         row.addView(name);
 
-        final int creamId = View.generateViewId();
-        final int darkId = View.generateViewId();
+        // One radio button per theme. Five options no longer fit
+        // every screen width, so the group rides in a
+        // HorizontalScrollView (v1.10.0).
+        final int[] buttonIds = new int[THEME_VALUES.length];
         RadioGroup group = new RadioGroup(this);
         group.setOrientation(RadioGroup.HORIZONTAL);
-        LinearLayout.LayoutParams groupParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        groupParams.topMargin = dp(4);
-        group.setLayoutParams(groupParams);
+        for (int i = 0; i < THEME_VALUES.length; i++) {
+            buttonIds[i] = View.generateViewId();
+            RadioButton button = new RadioButton(this);
+            button.setId(buttonIds[i]);
+            button.setText(THEME_LABELS[i]);
+            button.setTextColor(INK);
+            button.setTextSize(13);
+            if (i > 0) {
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+                params.leftMargin = dp(16);
+                button.setLayoutParams(params);
+            }
+            group.addView(button);
+        }
 
-        RadioButton cream = new RadioButton(this);
-        cream.setId(creamId);
-        cream.setText("Cream");
-        cream.setTextColor(INK);
-        cream.setTextSize(13);
-        group.addView(cream);
-
-        RadioButton dark = new RadioButton(this);
-        dark.setId(darkId);
-        dark.setText("Dark");
-        dark.setTextColor(INK);
-        dark.setTextSize(13);
-        LinearLayout.LayoutParams darkParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
+        HorizontalScrollView scroller = new HorizontalScrollView(this);
+        scroller.setHorizontalScrollBarEnabled(false);
+        LinearLayout.LayoutParams scrollerParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
-        darkParams.leftMargin = dp(16);
-        dark.setLayoutParams(darkParams);
-        group.addView(dark);
+        scrollerParams.topMargin = dp(4);
+        scroller.setLayoutParams(scrollerParams);
+        scroller.addView(group);
 
         // Reflect the stored choice BEFORE wiring the listener, so
         // building the row doesn't fire a redundant store + update.
-        boolean isDark = WidgetTheme.THEME_DARK.equals(
-                WidgetTheme.getTheme(this, appWidgetId));
-        group.check(isDark ? darkId : creamId);
+        String stored = WidgetTheme.getTheme(this, appWidgetId);
+        int checked = buttonIds[0];
+        for (int i = 0; i < THEME_VALUES.length; i++) {
+            if (THEME_VALUES[i].equals(stored)) {
+                checked = buttonIds[i];
+            }
+        }
+        group.check(checked);
         // No lambdas in this project: javac compiles against the
         // API 28 android.jar as bootclasspath, which has no
         // LambdaMetafactory — anonymous classes only.
         group.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(RadioGroup g, int checkedId) {
-                String theme = checkedId == darkId
-                        ? WidgetTheme.THEME_DARK : WidgetTheme.THEME_CREAM;
+                String theme = THEME_VALUES[0];
+                for (int i = 0; i < buttonIds.length; i++) {
+                    if (buttonIds[i] == checkedId) {
+                        theme = THEME_VALUES[i];
+                    }
+                }
                 WidgetTheme.setTheme(MainActivity.this, appWidgetId, theme);
                 requestWidgetUpdate(provider, appWidgetId);
             }
         });
-        row.addView(group);
+        row.addView(scroller);
         return row;
     }
 

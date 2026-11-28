@@ -218,15 +218,141 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
     // ------------------------------------------------------------------ UI
 
     private RemoteViews buildViews(Context context, int appWidgetId) {
-        // Per-widget theme (scaffolding v1.8.0, Dark live v1.9.0): the
-        // stored theme picks the layout variant and the Java-painted
-        // colours below. Anything but "dark" renders Cream Mock,
-        // byte-for-byte the v1.6–v1.8 behaviour.
+        // Per-widget theme (scaffolding v1.8.0, Dark live v1.9.0,
+        // cupertino/fiesta/arcade added v1.10.0): the stored theme
+        // picks the layout variant and the Java-painted colours
+        // below. "themed" gates every v1.10-only value, so the Cream
+        // and Dark paths keep their exact pre-v1.10 constants.
         String theme = WidgetTheme.getTheme(context, appWidgetId);
         boolean dark = WidgetTheme.THEME_DARK.equals(theme);
-        int layoutRes = dark ? R.layout.widget_calendar_dark : R.layout.widget_calendar;
+        boolean cupertino = WidgetTheme.THEME_CUPERTINO.equals(theme);
+        boolean fiesta = WidgetTheme.THEME_FIESTA.equals(theme);
+        boolean arcade = WidgetTheme.THEME_ARCADE.equals(theme);
+        boolean themed = cupertino || fiesta || arcade;
+        int layoutRes = dark ? R.layout.widget_calendar_dark
+                : cupertino ? R.layout.widget_calendar_cupertino
+                : fiesta ? R.layout.widget_calendar_fiesta
+                : arcade ? R.layout.widget_calendar_arcade
+                : R.layout.widget_calendar;
         int inkColor = dark ? 0xFFF3EEE3 : 0xFF2B2620;
         int sundayColor = dark ? 0xFFEE6C4A : 0xFFE05237;
+        int monthColor = inkColor;
+        int saturdayColor = inkColor;
+        int[] confetti = null;
+        int todayPillRes = R.drawable.today_pill;
+        int todayDotColor = 0;
+        if (cupertino) {
+            inkColor = 0xFF1E293B;
+            monthColor = 0xFF0055D4;
+            saturdayColor = 0xFF0CA678;
+            sundayColor = 0xFFF02D4E;
+            confetti = new int[]{0xFFFF6B1A, 0xFF0066FF, 0xFF12B86A, 0xFFE11D74};
+            todayPillRes = R.drawable.today_pill_cupertino;
+            todayDotColor = 0xFFFF2E54;
+        } else if (fiesta) {
+            inkColor = 0xFF3B231E;
+            monthColor = 0xFF8C2D19;
+            saturdayColor = 0xFF295BFF;
+            sundayColor = 0xFFDC2626;
+            confetti = new int[]{0xFFE8453C, 0xFF159A6E, 0xFFD97706, 0xFF9333EA};
+            todayPillRes = R.drawable.today_pill_fiesta;
+            todayDotColor = 0xFF295BFF;
+        } else if (arcade) {
+            inkColor = 0xFFE2F1FF;
+            monthColor = 0xFF00FF87;
+            saturdayColor = 0xFFFFD600;
+            sundayColor = 0xFFFF2E63;
+            confetti = new int[]{0xFFFFD600, 0xFF00FF87, 0xFF00E5FF, 0xFFFF7B00};
+            todayPillRes = R.drawable.today_pill_arcade;
+            todayDotColor = 0xFFFF1E56;
+        }
+        // Tile / glyph resources, per theme. Cream and Dark resolve
+        // to exactly the resources they used before v1.10.0.
+        int tileOffRes = dark ? R.drawable.tile_off_dark : R.drawable.tile_off;
+        int tileWifiOnRes = R.drawable.tile_wifi_on;
+        int tileBtOnRes = R.drawable.tile_bt_on;
+        int tileTorchOnRes = R.drawable.tile_torch_on;
+        int wifiOnGlyph = R.drawable.icon_wifi;
+        int btOnGlyph = R.drawable.icon_bluetooth;
+        int torchOnGlyph = R.drawable.icon_torch;
+        int wifiOffGlyph = dark ? R.drawable.icon_wifi_off_dark
+                : R.drawable.icon_wifi_off;
+        int btOffGlyph = dark ? R.drawable.icon_bluetooth_off_dark
+                : R.drawable.icon_bluetooth_off;
+        int torchOffGlyph = dark ? R.drawable.icon_torch_off_dark
+                : R.drawable.icon_torch_off;
+        int volumeGlyph = dark ? R.drawable.icon_volume_dark
+                : R.drawable.icon_volume;
+        int volumeOffGlyph = dark ? R.drawable.icon_volume_off_dark
+                : R.drawable.icon_volume_off;
+        int bellGlyph = dark ? R.drawable.icon_bell_dark
+                : R.drawable.icon_bell;
+        int bellOffGlyph = dark ? R.drawable.icon_bell_off_dark
+                : R.drawable.icon_bell_off;
+        // Tile label colours exist only in the v1.10 layouts (the
+        // labels there carry lbl_* ids); 0 = leave the layout colour.
+        int labelOffColor = 0;
+        int wifiLabelOnColor = 0;
+        int btLabelOnColor = 0;
+        int torchLabelOnColor = 0;
+        if (cupertino) {
+            tileOffRes = R.drawable.tile_off_cupertino;
+            tileWifiOnRes = R.drawable.tile_wifi_on_cupertino;
+            tileBtOnRes = R.drawable.tile_bt_on_cupertino;
+            tileTorchOnRes = R.drawable.tile_torch_on_cupertino;
+            wifiOnGlyph = R.drawable.icon_wifi_white;
+            btOnGlyph = R.drawable.icon_bluetooth_white;
+            torchOnGlyph = R.drawable.icon_torch_white;
+            wifiOffGlyph = R.drawable.icon_wifi_off_cupertino;
+            btOffGlyph = R.drawable.icon_bluetooth_off_cupertino;
+            torchOffGlyph = R.drawable.icon_torch_off_cupertino;
+            volumeGlyph = R.drawable.icon_volume_cupertino;
+            volumeOffGlyph = R.drawable.icon_volume_off_cupertino;
+            bellGlyph = R.drawable.icon_bell_cupertino;
+            bellOffGlyph = R.drawable.icon_bell_off_cupertino;
+            labelOffColor = 0xFFBE123C;
+            wifiLabelOnColor = 0xFFC2410C;
+            btLabelOnColor = 0xFF1D4ED8;
+            torchLabelOnColor = 0xFF047857;
+        } else if (fiesta) {
+            tileOffRes = R.drawable.tile_off_fiesta;
+            tileWifiOnRes = R.drawable.tile_wifi_on_fiesta;
+            tileBtOnRes = R.drawable.tile_bt_on_fiesta;
+            tileTorchOnRes = R.drawable.tile_torch_on_fiesta;
+            wifiOnGlyph = R.drawable.icon_wifi_white;
+            btOnGlyph = R.drawable.icon_bluetooth_white;
+            torchOnGlyph = R.drawable.icon_torch_white;
+            wifiOffGlyph = R.drawable.icon_wifi_off_fiesta;
+            btOffGlyph = R.drawable.icon_bluetooth_off_fiesta;
+            torchOffGlyph = R.drawable.icon_torch_off_fiesta;
+            volumeGlyph = R.drawable.icon_volume_fiesta;
+            volumeOffGlyph = R.drawable.icon_volume_off_fiesta;
+            bellGlyph = R.drawable.icon_bell_fiesta;
+            bellOffGlyph = R.drawable.icon_bell_off_fiesta;
+            labelOffColor = 0xFF9A3412;
+            wifiLabelOnColor = 0xFFB91C1C;
+            btLabelOnColor = 0xFF0F7656;
+            torchLabelOnColor = 0xFFC2590A;
+        } else if (arcade) {
+            tileOffRes = R.drawable.tile_off_arcade;
+            tileWifiOnRes = R.drawable.tile_wifi_on_arcade;
+            tileBtOnRes = R.drawable.tile_bt_on_arcade;
+            tileTorchOnRes = R.drawable.tile_torch_on_arcade;
+            wifiOnGlyph = R.drawable.icon_wifi_arcade;
+            btOnGlyph = R.drawable.icon_bluetooth_arcade;
+            torchOnGlyph = R.drawable.icon_torch_arcade;
+            wifiOffGlyph = R.drawable.icon_wifi_off_arcade;
+            btOffGlyph = R.drawable.icon_bluetooth_off_arcade;
+            torchOffGlyph = R.drawable.icon_torch_off_arcade;
+            volumeGlyph = R.drawable.icon_volume_arcade;
+            volumeOffGlyph = R.drawable.icon_volume_off_arcade;
+            bellGlyph = R.drawable.icon_bell_arcade;
+            bellOffGlyph = R.drawable.icon_bell_off_arcade;
+            labelOffColor = 0xFFC084FC;
+            wifiLabelOnColor = 0xFFFF9100;
+            btLabelOnColor = 0xFF00FF87;
+            torchLabelOnColor = 0xFF00E5FF;
+        }
         RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         int offset = getOffset(prefs, appWidgetId);
@@ -238,7 +364,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
 
         views.setTextViewText(R.id.txt_month,
                 new SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(shown.getTime()));
-        views.setTextColor(R.id.txt_month, inkColor);
+        views.setTextColor(R.id.txt_month, monthColor);
 
         Calendar first = (Calendar) shown.clone();
         first.set(Calendar.DAY_OF_MONTH, 1);
@@ -264,15 +390,33 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             views.setTextViewText(dayId, String.valueOf(dayNum));
             boolean isToday = showingNow && dayNum == today;
             boolean isSunday = (i % 7) == 6;
+            boolean isSaturday = (i % 7) == 5;
+            boolean hasEvent = eventDays.contains(dayNum);
             if (isToday) {
-                views.setInt(dayId, "setBackgroundResource", R.drawable.today_pill);
+                views.setInt(dayId, "setBackgroundResource", todayPillRes);
                 views.setTextColor(dayId, 0xFFFFFFFF);
             } else {
                 views.setInt(dayId, "setBackgroundResource", 0);
-                views.setTextColor(dayId, isSunday ? sundayColor : inkColor);
+                int dayColor = isSunday ? sundayColor
+                        : (themed && isSaturday) ? saturdayColor : inkColor;
+                // Confetti event days (v1.10.0): a regular weekday
+                // carrying an event takes the next confetti colour —
+                // Saturdays/Sundays keep their own colours.
+                if (themed && hasEvent && !isSunday && !isSaturday) {
+                    dayColor = confetti[dayNum % confetti.length];
+                }
+                views.setTextColor(dayId, dayColor);
             }
             views.setViewVisibility(dotId,
-                    eventDays.contains(dayNum) ? android.view.View.VISIBLE : android.view.View.GONE);
+                    hasEvent ? android.view.View.VISIBLE : android.view.View.GONE);
+            if (themed && hasEvent) {
+                // The dot follows its day number's colour; today
+                // keeps the pill colour.
+                views.setTextColor(dotId, isToday ? todayDotColor
+                        : isSunday ? sundayColor
+                        : isSaturday ? saturdayColor
+                        : confetti[dayNum % confetti.length]);
+            }
         }
 
         // Month title: opens the calendar app, or asks for the calendar
@@ -315,13 +459,10 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         if (wm != null) {
             try { wifiOn = wm.isWifiEnabled(); } catch (Exception ignored) {}
         }
-        int tileOffRes = dark ? R.drawable.tile_off_dark : R.drawable.tile_off;
         views.setInt(R.id.tile_wifi, "setBackgroundResource",
-                wifiOn ? R.drawable.tile_wifi_on : tileOffRes);
+                wifiOn ? tileWifiOnRes : tileOffRes);
         views.setImageViewResource(R.id.img_wifi,
-                wifiOn ? R.drawable.icon_wifi
-                        : (dark ? R.drawable.icon_wifi_off_dark
-                                : R.drawable.icon_wifi_off));
+                wifiOn ? wifiOnGlyph : wifiOffGlyph);
 
         boolean btOn = false;
         BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
@@ -329,19 +470,26 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             try { btOn = adapter.isEnabled(); } catch (Exception ignored) {}
         }
         views.setInt(R.id.tile_bt, "setBackgroundResource",
-                btOn ? R.drawable.tile_bt_on : tileOffRes);
+                btOn ? tileBtOnRes : tileOffRes);
         views.setImageViewResource(R.id.img_bt,
-                btOn ? R.drawable.icon_bluetooth
-                        : (dark ? R.drawable.icon_bluetooth_off_dark
-                                : R.drawable.icon_bluetooth_off));
+                btOn ? btOnGlyph : btOffGlyph);
 
         boolean torchOn = prefs.getBoolean(KEY_TORCH, false);
         views.setInt(R.id.tile_torch, "setBackgroundResource",
-                torchOn ? R.drawable.tile_torch_on : tileOffRes);
+                torchOn ? tileTorchOnRes : tileOffRes);
         views.setImageViewResource(R.id.img_torch,
-                torchOn ? R.drawable.icon_torch
-                        : (dark ? R.drawable.icon_torch_off_dark
-                                : R.drawable.icon_torch_off));
+                torchOn ? torchOnGlyph : torchOffGlyph);
+
+        if (themed) {
+            // Tile labels carry per-state colours in the v1.10
+            // themes; the lbl_* ids exist only in those layouts.
+            views.setTextColor(R.id.lbl_wifi,
+                    wifiOn ? wifiLabelOnColor : labelOffColor);
+            views.setTextColor(R.id.lbl_bt,
+                    btOn ? btLabelOnColor : labelOffColor);
+            views.setTextColor(R.id.lbl_torch,
+                    torchOn ? torchLabelOnColor : labelOffColor);
+        }
 
         AudioManager am = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         if (am != null) {
@@ -353,16 +501,10 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             // crossed-out icon that shipped unused since v1.0.
             views.setImageViewResource(R.id.img_volume,
                     am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
-                            ? (dark ? R.drawable.icon_volume_off_dark
-                                    : R.drawable.icon_volume_off)
-                            : (dark ? R.drawable.icon_volume_dark
-                                    : R.drawable.icon_volume));
+                            ? volumeOffGlyph : volumeGlyph);
             views.setImageViewResource(R.id.img_ring,
                     am.getStreamVolume(AudioManager.STREAM_RING) == 0
-                            ? (dark ? R.drawable.icon_bell_off_dark
-                                    : R.drawable.icon_bell_off)
-                            : (dark ? R.drawable.icon_bell_dark
-                                    : R.drawable.icon_bell));
+                            ? bellOffGlyph : bellGlyph);
         }
 
         // Click wiring. Prev/next/reset carry the instance id: each

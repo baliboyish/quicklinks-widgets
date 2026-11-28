@@ -13,13 +13,23 @@ import android.widget.RemoteViews;
 // which resolves the native app at tap time and falls back gracefully.
 public class QuickLinksToolsWidget extends AppWidgetProvider {
 
-    // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0):
-    // same pattern as QuickLinksWidget — the stored per-widget theme
-    // is read at render time; "dark" picks the Dark layout variant,
+    // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0,
+    // cupertino/fiesta/arcade added v1.10.0): same pattern as
+    // QuickLinksWidget — the stored per-widget theme is read at
+    // render time; a recognised theme picks its layout variant,
     // every other value resolves to the Cream Mock layout.
     private int getLayoutRes(String theme) {
         if (WidgetTheme.THEME_DARK.equals(theme)) {
             return R.layout.widget_layout_tools_dark;
+        }
+        if (WidgetTheme.THEME_CUPERTINO.equals(theme)) {
+            return R.layout.widget_layout_tools_cupertino;
+        }
+        if (WidgetTheme.THEME_FIESTA.equals(theme)) {
+            return R.layout.widget_layout_tools_fiesta;
+        }
+        if (WidgetTheme.THEME_ARCADE.equals(theme)) {
+            return R.layout.widget_layout_tools_arcade;
         }
         return R.layout.widget_layout_tools;
     }

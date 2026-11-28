@@ -14,12 +14,17 @@ import android.content.SharedPreferences;
  * resolves to the Cream Mock layouts, so existing widgets render
  * exactly as before. THEME_DARK is implemented since v1.9.0 (dark
  * layout variants of all four widgets, picked in MainActivity's
- * "Widget Themes" section); light/oled remain reserved names.
+ * "Widget Themes" section); THEME_CUPERTINO, THEME_FIESTA and
+ * THEME_ARCADE are implemented since v1.10.0 (per-theme layout
+ * variants of all four widgets); light/oled remain reserved names.
  */
 public final class WidgetTheme {
 
     public static final String THEME_CREAM = "cream";
     public static final String THEME_DARK = "dark";   // implemented in v1.9.0
+    public static final String THEME_CUPERTINO = "cupertino"; // v1.10.0
+    public static final String THEME_FIESTA = "fiesta";       // v1.10.0
+    public static final String THEME_ARCADE = "arcade";       // v1.10.0
     public static final String THEME_LIGHT = "light"; // reserved, not rendered yet
     public static final String THEME_OLED = "oled";   // reserved, not rendered yet
 

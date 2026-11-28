@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FIESTA THEME variant (v1.10.0), generated from the Cream layout: per-theme panel/card/accent drawables and text colours. -->
+<!-- Quicklinks concept layout — FULL-LOOK variant, 2026-10-25.
+     Everything the concept has: header with sparkle + chevron, card icons
+     (ImageView PNGs in src/res/drawable/), accent strip under each subtitle
+     (a TextView backed by an accent_* drawable — the <View> bar from the
+     failed first attempt is NOT used), and the four feature lines per card.
+     Backgrounds are all drawable files (bg_card + card_*), IDs unchanged,
+     so QuickLinksWidget.java needs NO change.
+     Height: with feature lists this wants more than a strict 4x2 — place it
+     and drag it taller on the launcher (as on the current home screen). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card_fiesta"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/icon_spark_fiesta" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:text="AI Assistant"
+            android:textColor="#9A2B25"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="8dp"
+            android:text="Different Minds. Different Strengths."
+            android:textColor="#0F7656"
+            android:textSize="10sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="›"
+            android:textColor="#159A6E"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btn_chatgpt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:background="@drawable/card_chatgpt_fiesta"
+            android:padding="6dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_chatgpt" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="ChatGPT" android:textColor="#064E3B" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="General Assistant" android:textColor="#0F7656" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+                android:background="@drawable/accent_chatgpt_fiesta" android:text="" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Writing" android:textColor="#14532D" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Ideas" android:textColor="#14532D" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Coding" android:textColor="#14532D" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Learning" android:textColor="#14532D" android:textSize="9sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_claude"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:background="@drawable/card_claude_fiesta"
+            android:padding="6dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_claude" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Claude" android:textColor="#7F1D1D" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Deep Reasoning" android:textColor="#B91C1C" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+                android:background="@drawable/accent_claude_fiesta" android:text="" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Analysis" android:textColor="#991B1B" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Long Form" android:textColor="#991B1B" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Safety" android:textColor="#991B1B" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Thinking" android:textColor="#991B1B" android:textSize="9sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_deepseek"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:background="@drawable/card_deepseek_fiesta"
+            android:padding="6dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="DeepSeek" android:textColor="#1E3A8A" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Technical Expert" android:textColor="#1D4ED8" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+                android:background="@drawable/accent_deepseek_fiesta" android:text="" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Coding" android:textColor="#1E40AF" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Debugging" android:textColor="#1E40AF" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Research" android:textColor="#1E40AF" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Data" android:textColor="#1E40AF" android:textSize="9sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_muse"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:background="@drawable/card_muse_fiesta"
+            android:padding="6dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_muse" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Muse AI" android:textColor="#701A75" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Creative Studio" android:textColor="#A21CAF" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+                android:background="@drawable/accent_muse_fiesta" android:text="" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Image" android:textColor="#86198F" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Design" android:textColor="#86198F" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Video" android:textColor="#86198F" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Inspiration" android:textColor="#86198F" android:textSize="9sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_gemini"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:background="@drawable/card_gemini_fiesta"
+            android:padding="6dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_gemini" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Gemini" android:textColor="#78350F" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Google AI" android:textColor="#B45309" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+                android:background="@drawable/accent_gemini_fiesta" android:text="" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Search" android:textColor="#92400E" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Real-time" android:textColor="#92400E" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Multimodal" android:textColor="#92400E" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Google tools" android:textColor="#92400E" android:textSize="9sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

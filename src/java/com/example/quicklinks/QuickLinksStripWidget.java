@@ -14,4 +14,19 @@ public class QuickLinksStripWidget extends QuickLinksWidget {
     protected int getDarkLayoutRes() {
         return R.layout.widget_layout_strip_dark;
     }
+
+    @Override
+    protected int getCupertinoLayoutRes() {
+        return R.layout.widget_layout_strip_cupertino;
+    }
+
+    @Override
+    protected int getFiestaLayoutRes() {
+        return R.layout.widget_layout_strip_fiesta;
+    }
+
+    @Override
+    protected int getArcadeLayoutRes() {
+        return R.layout.widget_layout_strip_arcade;
+    }
 }

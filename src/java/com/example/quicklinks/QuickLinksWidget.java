@@ -21,13 +21,36 @@ public class QuickLinksWidget extends AppWidgetProvider {
         return R.layout.widget_layout_dark;
     }
 
-    // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0):
-    // the per-widget theme stored via WidgetTheme is read at render
-    // time; "dark" picks the Dark layout variant, every other value
-    // (including unset) resolves to the Cream Mock layout.
+    // v1.10.0 theme counterparts, same override pattern as Dark.
+    protected int getCupertinoLayoutRes() {
+        return R.layout.widget_layout_cupertino;
+    }
+
+    protected int getFiestaLayoutRes() {
+        return R.layout.widget_layout_fiesta;
+    }
+
+    protected int getArcadeLayoutRes() {
+        return R.layout.widget_layout_arcade;
+    }
+
+    // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0,
+    // cupertino/fiesta/arcade added v1.10.0): the per-widget theme
+    // stored via WidgetTheme is read at render time; a recognised
+    // theme picks its layout variant, every other value (including
+    // unset) resolves to the Cream Mock layout.
     protected int getLayoutRes(String theme) {
         if (WidgetTheme.THEME_DARK.equals(theme)) {
             return getDarkLayoutRes();
+        }
+        if (WidgetTheme.THEME_CUPERTINO.equals(theme)) {
+            return getCupertinoLayoutRes();
+        }
+        if (WidgetTheme.THEME_FIESTA.equals(theme)) {
+            return getFiestaLayoutRes();
+        }
+        if (WidgetTheme.THEME_ARCADE.equals(theme)) {
+            return getArcadeLayoutRes();
         }
         return getLayoutRes();
     }

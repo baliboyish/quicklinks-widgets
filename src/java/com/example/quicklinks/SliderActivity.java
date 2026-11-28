@@ -69,10 +69,16 @@ public class SliderActivity extends Activity {
         // Follow the Beauty Calendar instance that opened this panel
         // (C1, v1.9.1): a Dark-themed widget gets the dark palette; a
         // Cream or unknown instance keeps the original Cream rendering.
+        // Since v1.10.0 the Arcade theme (a dark theme) also gets the
+        // dark palette, while Cupertino/Fiesta (light themes) keep
+        // the Cream rendering — per-theme slider palettes are out of
+        // scope for v1.10.0.
         int widgetId = getIntent().getIntExtra(EXTRA_WIDGET_ID,
                 AppWidgetManager.INVALID_APPWIDGET_ID);
-        boolean dark = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
-                && WidgetTheme.THEME_DARK.equals(WidgetTheme.getTheme(this, widgetId));
+        String theme = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
+                ? WidgetTheme.getTheme(this, widgetId) : null;
+        boolean dark = WidgetTheme.THEME_DARK.equals(theme)
+                || WidgetTheme.THEME_ARCADE.equals(theme);
         if (dark) {
             findViewById(R.id.slider_card).setBackgroundResource(R.drawable.panel_bg_dark);
             title.setTextColor(0xFFF3EEE3);
