@@ -45,6 +45,11 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           termux-builder setup --api 28
           termux-builder doctor || true
+          # The builder prefers $ANDROID_SDK, then $ANDROID_HOME (the
+          # runner's SDK, which has no android-28 platform) over
+          # ~/.termux-builder/sdk where setup just put android.jar —
+          # point ANDROID_SDK at the downloaded jar explicitly.
+          echo "ANDROID_SDK=$HOME/.termux-builder/sdk" >> "$GITHUB_ENV"
 
       - name: Generate ephemeral debug keystore
         run: |
