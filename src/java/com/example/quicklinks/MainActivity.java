@@ -1,26 +1,35 @@
 package com.example.quicklinks;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
-// Welcome page (2026-10-25): shows the four widgets in the app's own
-// theme, with short instructions. Since v1.9.0 it also hosts the
-// "Widget Themes" picker: every widget instance currently placed on
-// the home screen gets a theme choice (Cream / Dark since v1.9.0,
-// plus Cupertino / Fiesta / Arcade since v1.10.0, Nothing since
-// v1.11.0, and Frosted since v1.12.0), stored per appWidgetId via
-// WidgetTheme and applied immediately by re-rendering that one
-// widget — no need to remove and re-add it.
+// Home page (redesigned v1.15.0, formerly the 2026-10-25 welcome page):
+// compact header with a "?" help button, Gallery | Active segmented
+// tabs. Gallery lists all four widgets with a live preview (real widget
+// layouts <include>d in activity_main on a wallpaper stage) and an
+// "+ Add" pin button. Active lists every placed widget instance with
+// the seven theme swatches; the choice is stored per appWidgetId via
+// the existing WidgetTheme store and applied immediately by
+// re-rendering that one widget — no need to remove and re-add it.
+//
+// No lambdas in this project: javac compiles against the API 28
+// android.jar as bootclasspath, which has no LambdaMetafactory —
+// anonymous classes only.
 public class MainActivity extends Activity {
 
     private static final String[] TYPE_LABELS = {
@@ -31,26 +40,61 @@ public class MainActivity extends Activity {
             BeautyCalendarWidget.class, QuickLinksToolsWidget.class
     };
 
-    private static final int INK = Color.parseColor("#2B2620");
-    private static final int MUTED = Color.parseColor("#7A7264");
-
-    // Picker choices, in display order (seven themes since v1.12.0).
+    // Theme choices, in swatch order — index-aligned with SWATCH_IDS.
     private static final String[] THEME_VALUES = {
             WidgetTheme.THEME_CREAM, WidgetTheme.THEME_DARK,
             WidgetTheme.THEME_CUPERTINO, WidgetTheme.THEME_FIESTA,
             WidgetTheme.THEME_ARCADE, WidgetTheme.THEME_NOTHING,
             WidgetTheme.THEME_FROSTED
     };
-    private static final String[] THEME_LABELS = {
-            "Cream", "Dark", "Cupertino", "Fiesta", "Arcade", "Nothing", "Frosted"
+    private static final int[] SWATCH_IDS = {
+            R.id.swatch_cream, R.id.swatch_dark, R.id.swatch_cupertino,
+            R.id.swatch_fiesta, R.id.swatch_arcade, R.id.swatch_nothing,
+            R.id.swatch_frosted
     };
+
+    private TextView tabGallery;
+    private TextView tabActive;
+    private LinearLayout containerGallery;
+    private LinearLayout containerActive;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        getWindow().setStatusBarColor(Color.parseColor("#2B2620"));
-        getWindow().setNavigationBarColor(Color.parseColor("#2B2620"));
+        int appBg = getResources().getColor(R.color.app_bg);
+        getWindow().setStatusBarColor(appBg);
+        getWindow().setNavigationBarColor(appBg);
+
+        tabGallery = (TextView) findViewById(R.id.tab_gallery);
+        tabActive = (TextView) findViewById(R.id.tab_active);
+        containerGallery = (LinearLayout) findViewById(R.id.container_gallery);
+        containerActive = (LinearLayout) findViewById(R.id.container_active);
+
+        tabGallery.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                switchTab(true);
+            }
+        });
+        tabActive.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                switchTab(false);
+            }
+        });
+
+        findViewById(R.id.btn_help).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showHowToUseDialog();
+            }
+        });
+
+        findViewById(R.id.btn_add_ai_full).setOnClickListener(addListener(QuickLinksWidget.class));
+        findViewById(R.id.btn_add_ai_strip).setOnClickListener(addListener(QuickLinksStripWidget.class));
+        findViewById(R.id.btn_add_calendar).setOnClickListener(addListener(BeautyCalendarWidget.class));
+        findViewById(R.id.btn_add_tools).setOnClickListener(addListener(QuickLinksToolsWidget.class));
     }
 
     @Override
@@ -58,115 +102,123 @@ public class MainActivity extends Activity {
         super.onResume();
         // Rebuilt on every resume: widgets may have been added or
         // removed while the app was in the background.
-        buildThemeSection();
+        refreshActiveWidgets();
     }
 
-    // ------------------------------------------------------ theme picker
+    private View.OnClickListener addListener(final Class<?> providerClass) {
+        return new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pinWidget(providerClass);
+            }
+        };
+    }
 
-    private void buildThemeSection() {
-        LinearLayout container = findViewById(R.id.themes_container);
-        if (container == null) {
+    // ------------------------------------------------------------- tabs
+
+    private void switchTab(boolean showGallery) {
+        containerGallery.setVisibility(showGallery ? View.VISIBLE : View.GONE);
+        containerActive.setVisibility(showGallery ? View.GONE : View.VISIBLE);
+
+        tabGallery.setBackgroundResource(showGallery ? R.drawable.app_segmented_active : 0);
+        tabActive.setBackgroundResource(showGallery ? 0 : R.drawable.app_segmented_active);
+
+        int primary = getResources().getColor(R.color.text_primary);
+        int secondary = getResources().getColor(R.color.text_secondary);
+        tabGallery.setTextColor(showGallery ? primary : secondary);
+        tabActive.setTextColor(showGallery ? secondary : primary);
+    }
+
+    // --------------------------------------------------------- pinning
+
+    private void pinWidget(Class<?> providerClass) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AppWidgetManager awm = AppWidgetManager.getInstance(this);
+            ComponentName provider = new ComponentName(this, providerClass);
+            if (awm.isRequestPinAppWidgetSupported()) {
+                awm.requestPinAppWidget(provider, null, null);
+                return;
+            }
+        }
+        Toast.makeText(this,
+                "Long-press your home screen, then tap Widgets -> Quicklinks",
+                Toast.LENGTH_LONG).show();
+        showHowToUseDialog();
+    }
+
+    // --------------------------------------------------- active widgets
+
+    private void refreshActiveWidgets() {
+        if (containerActive == null) {
             return;
         }
-        container.removeAllViews();
-        AppWidgetManager mgr = AppWidgetManager.getInstance(this);
-        boolean any = false;
+        containerActive.removeAllViews();
+        int total = 0;
         for (int t = 0; t < TYPE_PROVIDERS.length; t++) {
-            int[] ids = mgr.getAppWidgetIds(
-                    new ComponentName(this, TYPE_PROVIDERS[t]));
-            for (int id : ids) {
-                container.addView(themeRow(TYPE_LABELS[t], TYPE_PROVIDERS[t], id, any));
-                any = true;
-            }
+            total += addActiveSection(TYPE_LABELS[t], TYPE_PROVIDERS[t]);
         }
-        if (!any) {
-            TextView hint = new TextView(this);
-            hint.setText("No widgets placed yet. Add a widget to your home "
-                    + "screen first, then choose its theme here.");
-            hint.setTextColor(MUTED);
-            hint.setTextSize(13);
-            container.addView(hint);
+        tabActive.setText("Active (" + total + ")");
+
+        if (total == 0) {
+            TextView empty = new TextView(this);
+            empty.setText("No widgets placed yet.\nAdd one from the Gallery tab.");
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(32), dp(48), dp(32), dp(48));
+            empty.setTextSize(13);
+            empty.setTextColor(getResources().getColor(R.color.text_secondary));
+            containerActive.addView(empty);
         }
     }
 
-    private View themeRow(String label, final Class<?> provider, final int appWidgetId,
-                          boolean needsTopMargin) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        if (needsTopMargin) {
-            rowParams.topMargin = dp(14);
-        }
-        row.setLayoutParams(rowParams);
+    private int addActiveSection(String label, final Class<?> providerClass) {
+        AppWidgetManager awm = AppWidgetManager.getInstance(this);
+        int[] ids = awm.getAppWidgetIds(new ComponentName(this, providerClass));
+        LayoutInflater inflater = LayoutInflater.from(this);
 
-        TextView name = new TextView(this);
-        name.setText(label + "  ·  widget " + appWidgetId);
-        name.setTextColor(INK);
-        name.setTextSize(14);
-        row.addView(name);
+        for (int i = 0; i < ids.length; i++) {
+            final int widgetId = ids[i];
+            View card = inflater.inflate(R.layout.item_active_widget, containerActive, false);
+            ((TextView) card.findViewById(R.id.tv_widget_name)).setText(label);
+            ((TextView) card.findViewById(R.id.tv_widget_id)).setText("#" + widgetId);
 
-        // One radio button per theme. Seven options no longer fit
-        // every screen width, so the group rides in a
-        // HorizontalScrollView (v1.10.0).
-        final int[] buttonIds = new int[THEME_VALUES.length];
-        RadioGroup group = new RadioGroup(this);
-        group.setOrientation(RadioGroup.HORIZONTAL);
-        for (int i = 0; i < THEME_VALUES.length; i++) {
-            buttonIds[i] = View.generateViewId();
-            RadioButton button = new RadioButton(this);
-            button.setId(buttonIds[i]);
-            button.setText(THEME_LABELS[i]);
-            button.setTextColor(INK);
-            button.setTextSize(13);
-            if (i > 0) {
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT);
-                params.leftMargin = dp(16);
-                button.setLayoutParams(params);
+            final View[] swatches = new View[SWATCH_IDS.length];
+            for (int s = 0; s < SWATCH_IDS.length; s++) {
+                swatches[s] = card.findViewById(SWATCH_IDS[s]);
             }
-            group.addView(button);
-        }
 
-        HorizontalScrollView scroller = new HorizontalScrollView(this);
-        scroller.setHorizontalScrollBarEnabled(false);
-        LinearLayout.LayoutParams scrollerParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        scrollerParams.topMargin = dp(4);
-        scroller.setLayoutParams(scrollerParams);
-        scroller.addView(group);
+            String current = WidgetTheme.getTheme(this, widgetId);
+            markSwatches(current, swatches);
 
-        // Reflect the stored choice BEFORE wiring the listener, so
-        // building the row doesn't fire a redundant store + update.
-        String stored = WidgetTheme.getTheme(this, appWidgetId);
-        int checked = buttonIds[0];
-        for (int i = 0; i < THEME_VALUES.length; i++) {
-            if (THEME_VALUES[i].equals(stored)) {
-                checked = buttonIds[i];
-            }
-        }
-        group.check(checked);
-        // No lambdas in this project: javac compiles against the
-        // API 28 android.jar as bootclasspath, which has no
-        // LambdaMetafactory — anonymous classes only.
-        group.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup g, int checkedId) {
-                String theme = THEME_VALUES[0];
-                for (int i = 0; i < buttonIds.length; i++) {
-                    if (buttonIds[i] == checkedId) {
-                        theme = THEME_VALUES[i];
+            View.OnClickListener listener = new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String chosen = WidgetTheme.THEME_CREAM;
+                    for (int s = 0; s < swatches.length; s++) {
+                        if (v == swatches[s]) {
+                            chosen = THEME_VALUES[s];
+                            break;
+                        }
                     }
+                    WidgetTheme.setTheme(MainActivity.this, widgetId, chosen);
+                    markSwatches(chosen, swatches);
+                    requestWidgetUpdate(providerClass, widgetId);
                 }
-                WidgetTheme.setTheme(MainActivity.this, appWidgetId, theme);
-                requestWidgetUpdate(provider, appWidgetId);
+            };
+            for (int s = 0; s < swatches.length; s++) {
+                swatches[s].setOnClickListener(listener);
             }
-        });
-        row.addView(scroller);
-        return row;
+
+            containerActive.addView(card);
+        }
+        return ids.length;
+    }
+
+    private void markSwatches(String activeTheme, View[] swatches) {
+        for (int s = 0; s < swatches.length; s++) {
+            swatches[s].setBackgroundResource(THEME_VALUES[s].equals(activeTheme)
+                    ? R.drawable.app_swatch_selected
+                    : R.drawable.app_swatch_normal);
+        }
     }
 
     // Ask the provider to re-render just this widget instance, through
@@ -177,6 +229,32 @@ public class MainActivity extends Activity {
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,
                 new int[]{appWidgetId});
         sendBroadcast(intent);
+    }
+
+    // ------------------------------------------------------------ help
+
+    private void showHowToUseDialog() {
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_how_to_use);
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            window.setGravity(Gravity.BOTTOM);
+        }
+
+        dialog.findViewById(R.id.btn_close_help).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private int dp(int value) {

@@ -4,7 +4,7 @@ Four Android home-screen widgets in one tiny app, designed and built entirely on
 
 **Designed by [@baliboyish](https://github.com/baliboyish) · Built with Muse AI × CopyPaste Department**
 
-**Current release: v1.14.0** — Cream theme by default, with seven per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted).
+**Current release: v1.15.0** — redesigned home page (Gallery with live widget previews + **+ Add** pin buttons, **Active** tab with per-widget theme swatches, `?` help sheet). Cream theme by default, with seven per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted).
 
 ## The widgets
 

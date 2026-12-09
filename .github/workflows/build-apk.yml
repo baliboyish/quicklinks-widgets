@@ -1,0 +1,58 @@
+name: Build APK
+
+# Builds the sideload APK with termux-builder (the project's own build
+# tool — see project.yml / README), mirroring a Termux build: host
+# aapt2/d8/apksigner from Android build-tools, android.jar (API 28)
+# fetched by `termux-builder setup`, javac from the JDK. The debug
+# keystore is generated ephemeral per run, so CI APKs are for testing
+# only — release APKs attached to Releases are signed with the
+# developer's own debug.keystore and install as upgrades.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools build-tools;34.0.0"
+
+      - name: Put build-tools on PATH (aapt2, d8, apksigner)
+        run: echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
+
+      - name: Install termux-builder + android-28 platform jar
+        run: |
+          pip install termux-builder
+          termux-builder setup --api 28
+          termux-builder doctor || true
+
+      - name: Generate ephemeral debug keystore
+        run: |
+          keytool -genkeypair -keystore debug.keystore \
+            -alias androiddebugkey -storepass android -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build APK
+        run: termux-builder build .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quicklinks-${{ github.ref_name }}
+          path: .build/quicklinks-debug.apk
+          if-no-files-found: error

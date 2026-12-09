@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 23+: dark icons on the light app background. Kept out of the
+         base values/ so API 21-22 never reference the attribute. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light">
+        <item name="android:statusBarColor">@color/app_bg</item>
+        <item name="android:navigationBarColor">@color/app_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
