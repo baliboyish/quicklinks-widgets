@@ -37,10 +37,10 @@ public class MainActivity extends Activity {
     private static final String[] THEME_VALUES = {
             WidgetTheme.THEME_CREAM, WidgetTheme.THEME_DARK,
             WidgetTheme.THEME_CUPERTINO, WidgetTheme.THEME_FIESTA,
-            WidgetTheme.THEME_ARCADE
+            WidgetTheme.THEME_ARCADE, WidgetTheme.THEME_NOTHING
     };
     private static final String[] THEME_LABELS = {
-            "Cream", "Dark", "Cupertino", "Fiesta", "Arcade"
+            "Cream", "Dark", "Cupertino", "Fiesta", "Arcade", "Nothing"
     };
 
     @Override

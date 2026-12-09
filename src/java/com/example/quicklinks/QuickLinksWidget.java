@@ -34,6 +34,11 @@ public class QuickLinksWidget extends AppWidgetProvider {
         return R.layout.widget_layout_arcade;
     }
 
+    // v1.11.0: Nothing OS retro-tech reskin (from the Gemini style pack).
+    protected int getNothingLayoutRes() {
+        return R.layout.widget_layout_nothing;
+    }
+
     // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0,
     // cupertino/fiesta/arcade added v1.10.0): the per-widget theme
     // stored via WidgetTheme is read at render time; a recognised
@@ -51,6 +56,9 @@ public class QuickLinksWidget extends AppWidgetProvider {
         }
         if (WidgetTheme.THEME_ARCADE.equals(theme)) {
             return getArcadeLayoutRes();
+        }
+        if (WidgetTheme.THEME_NOTHING.equals(theme)) {
+            return getNothingLayoutRes();
         }
         return getLayoutRes();
     }

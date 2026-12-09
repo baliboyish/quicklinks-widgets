@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DARK THEME variant of widget_layout_strip.xml (v1.9.0). -->
+<!-- Quicklinks AI Assistant — STRIP variant v2, 2026-10-25 (mock A4,
+     user-approved). Per card: icon, name, subtitle — and Gemini gets one
+     extra centered line, "Search", directly under "Google AI" (no bullet),
+     exactly where a second subtitle line would sit. That keeps every
+     card's stack the same height, so all five accent strips line up.
+     Header and feature lists remain guillotined. Same button IDs as
+     widget_layout.xml; tap wiring inherited via QuickLinksStripWidget.
+     Content ≈ 93dp tall: place at 4x2 or stretch the 4x1 slot taller. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card_nothing"
+    android:padding="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btn_chatgpt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_chatgpt_nothing"
+            android:padding="5dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_chatgpt" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="ChatGPT" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="General" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Assistant" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+                android:background="@drawable/accent_chatgpt_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_claude"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_claude_nothing"
+            android:padding="5dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_claude" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Claude" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Deep" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Reasoning" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+                android:background="@drawable/accent_claude_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_deepseek"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_deepseek_nothing"
+            android:padding="5dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="DeepSeek" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Technical" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Expert" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+                android:background="@drawable/accent_deepseek_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_muse"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_muse_nothing"
+            android:padding="5dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_muse" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Muse AI" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Creative" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Studio" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+                android:background="@drawable/accent_muse_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_gemini"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_gemini_nothing"
+            android:padding="5dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_gemini" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Gemini" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Google AI" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Search" android:textColor="#9B9DA3" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+                android:background="@drawable/accent_gemini_nothing" android:text="" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

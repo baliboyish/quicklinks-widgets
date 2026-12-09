@@ -29,4 +29,9 @@ public class QuickLinksStripWidget extends QuickLinksWidget {
     protected int getArcadeLayoutRes() {
         return R.layout.widget_layout_strip_arcade;
     }
+
+    @Override
+    protected int getNothingLayoutRes() {
+        return R.layout.widget_layout_strip_nothing;
+    }
 }

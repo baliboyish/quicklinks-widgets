@@ -25,6 +25,7 @@ public final class WidgetTheme {
     public static final String THEME_CUPERTINO = "cupertino"; // v1.10.0
     public static final String THEME_FIESTA = "fiesta";       // v1.10.0
     public static final String THEME_ARCADE = "arcade";       // v1.10.0
+    public static final String THEME_NOTHING = "nothing";     // v1.11.0
     public static final String THEME_LIGHT = "light"; // reserved, not rendered yet
     public static final String THEME_OLED = "oled";   // reserved, not rendered yet
 

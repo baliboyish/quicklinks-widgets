@@ -228,11 +228,13 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         boolean cupertino = WidgetTheme.THEME_CUPERTINO.equals(theme);
         boolean fiesta = WidgetTheme.THEME_FIESTA.equals(theme);
         boolean arcade = WidgetTheme.THEME_ARCADE.equals(theme);
+        boolean nothing = WidgetTheme.THEME_NOTHING.equals(theme);
         boolean themed = cupertino || fiesta || arcade;
         int layoutRes = dark ? R.layout.widget_calendar_dark
                 : cupertino ? R.layout.widget_calendar_cupertino
                 : fiesta ? R.layout.widget_calendar_fiesta
                 : arcade ? R.layout.widget_calendar_arcade
+                : nothing ? R.layout.widget_calendar_nothing
                 : R.layout.widget_calendar;
         int inkColor = dark ? 0xFFF3EEE3 : 0xFF2B2620;
         int sundayColor = dark ? 0xFFEE6C4A : 0xFFE05237;
@@ -265,6 +267,15 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             confetti = new int[]{0xFFFFD600, 0xFF00FF87, 0xFF00E5FF, 0xFFFF7B00};
             todayPillRes = R.drawable.today_pill_arcade;
             todayDotColor = 0xFFFF1E56;
+        } else if (nothing) {
+            // Nothing OS (v1.11.0): monochrome ink, muted Sunday red,
+            // crimson today pill; no confetti — the theme is strictly
+            // black / grey / red, so Saturday keeps the plain ink.
+            inkColor = 0xFFF2F2F2;
+            monthColor = inkColor;
+            saturdayColor = inkColor;
+            sundayColor = 0xFFD94B4B;
+            todayPillRes = R.drawable.today_pill_nothing;
         }
         // Tile / glyph resources, per theme. Cream and Dark resolve
         // to exactly the resources they used before v1.10.0.
@@ -352,6 +363,25 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             wifiLabelOnColor = 0xFFFF9100;
             btLabelOnColor = 0xFF00FF87;
             torchLabelOnColor = 0xFF00E5FF;
+        } else if (nothing) {
+            // Nothing OS (v1.11.0): graphite off-tiles, crimson
+            // on-tiles with white glyphs; off glyphs and volume/bell
+            // glyphs reuse the Dark theme's light-on-dark variants.
+            // The nothing layout has no lbl_* ids, so no label colours.
+            tileOffRes = R.drawable.tile_off_nothing;
+            tileWifiOnRes = R.drawable.tile_wifi_on_nothing;
+            tileBtOnRes = R.drawable.tile_bt_on_nothing;
+            tileTorchOnRes = R.drawable.tile_torch_on_nothing;
+            wifiOnGlyph = R.drawable.icon_wifi_white;
+            btOnGlyph = R.drawable.icon_bluetooth_white;
+            torchOnGlyph = R.drawable.icon_torch_white;
+            wifiOffGlyph = R.drawable.icon_wifi_off_dark;
+            btOffGlyph = R.drawable.icon_bluetooth_off_dark;
+            torchOffGlyph = R.drawable.icon_torch_off_dark;
+            volumeGlyph = R.drawable.icon_volume_dark;
+            volumeOffGlyph = R.drawable.icon_volume_off_dark;
+            bellGlyph = R.drawable.icon_bell_dark;
+            bellOffGlyph = R.drawable.icon_bell_off_dark;
         }
         RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);

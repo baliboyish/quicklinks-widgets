@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DARK THEME variant of widget_layout_tools.xml (v1.9.0). -->
+<!-- Quicklinks — TOOLS strip (Tailscale / Termux / Poweramp / Outlook /
+     Gmail), 2026-10-28: Outlook + Gmail squeezed in per the user's ask,
+     five cards now share the same 4x1 strip. Card-for-card clone of the
+     v2 strip pattern (icon, bold name, two centered subtitle lines,
+     accent strip at the bottom so all cards align), metrics tightened
+     one notch (icon 22dp, name 11sp, subs 8sp, padding 4dp) so five
+     cards breathe in the old three-card width. RemoteViews-safe
+     constructs only: LinearLayout/TextView/ImageView, drawable
+     backgrounds, individual margins, no maxLines, no glyph icons. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card_nothing"
+    android:padding="5dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btn_tailscale"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_tailscale_nothing"
+            android:padding="4dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_tailscale" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Tailscale" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Private" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Mesh VPN" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
+                android:background="@drawable/accent_tailscale_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_termux"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_termux_nothing"
+            android:padding="4dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_termux" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Termux" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Linux" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Terminal" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
+                android:background="@drawable/accent_termux_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_poweramp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_poweramp_nothing"
+            android:padding="4dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_poweramp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Poweramp" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Music" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Player" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
+                android:background="@drawable/accent_poweramp_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_outlook"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_outlook_nothing"
+            android:padding="4dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_outlook" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Outlook" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Microsoft" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Mail" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
+                android:background="@drawable/accent_outlook_nothing" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_gmail"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_gmail_nothing"
+            android:padding="4dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_gmail" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="Gmail" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Google" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Mail" android:textColor="#9B9DA3" android:textSize="8sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
+                android:background="@drawable/accent_gmail_nothing" android:text="" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

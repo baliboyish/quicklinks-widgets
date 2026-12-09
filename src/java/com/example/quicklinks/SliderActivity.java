@@ -77,21 +77,32 @@ public class SliderActivity extends Activity {
                 AppWidgetManager.INVALID_APPWIDGET_ID);
         String theme = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
                 ? WidgetTheme.getTheme(this, widgetId) : null;
+        boolean nothing = WidgetTheme.THEME_NOTHING.equals(theme);
         boolean dark = WidgetTheme.THEME_DARK.equals(theme)
-                || WidgetTheme.THEME_ARCADE.equals(theme);
+                || WidgetTheme.THEME_ARCADE.equals(theme)
+                || nothing;
         if (dark) {
             findViewById(R.id.slider_card).setBackgroundResource(R.drawable.panel_bg_dark);
             title.setTextColor(0xFFF3EEE3);
             valueLabel.setTextColor(0xFFA79E8F);
         }
+        if (nothing) {
+            // Nothing OS (v1.11.0): same dark panel, Nothing ink greys.
+            title.setTextColor(0xFFF2F2F2);
+            valueLabel.setTextColor(0xFF9B9DA3);
+        }
 
         SeekBar bar = findViewById(R.id.slider_bar);
         int tint = music ? 0xFF35C25C : 0xFFF0764F;
+        if (nothing) {
+            tint = 0xFFE52421;
+        }
         if (dark) {
             // The dark pb_* layer-lists already carry the right track
             // and fill colours; only the thumb still takes the tint.
-            bar.setProgressDrawable(getDrawable(music
-                    ? R.drawable.pb_media_dark : R.drawable.pb_ring_dark));
+            bar.setProgressDrawable(getDrawable(nothing
+                    ? (music ? R.drawable.pb_media_nothing : R.drawable.pb_ring_nothing)
+                    : (music ? R.drawable.pb_media_dark : R.drawable.pb_ring_dark)));
         } else {
             bar.setProgressTintList(ColorStateList.valueOf(tint));
         }
