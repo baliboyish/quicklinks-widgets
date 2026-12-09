@@ -229,12 +229,14 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         boolean fiesta = WidgetTheme.THEME_FIESTA.equals(theme);
         boolean arcade = WidgetTheme.THEME_ARCADE.equals(theme);
         boolean nothing = WidgetTheme.THEME_NOTHING.equals(theme);
+        boolean frosted = WidgetTheme.THEME_FROSTED.equals(theme);
         boolean themed = cupertino || fiesta || arcade;
         int layoutRes = dark ? R.layout.widget_calendar_dark
                 : cupertino ? R.layout.widget_calendar_cupertino
                 : fiesta ? R.layout.widget_calendar_fiesta
                 : arcade ? R.layout.widget_calendar_arcade
                 : nothing ? R.layout.widget_calendar_nothing
+                : frosted ? R.layout.widget_calendar_frosted
                 : R.layout.widget_calendar;
         int inkColor = dark ? 0xFFF3EEE3 : 0xFF2B2620;
         int sundayColor = dark ? 0xFFEE6C4A : 0xFFE05237;
@@ -276,6 +278,14 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             saturdayColor = inkColor;
             sundayColor = 0xFFD94B4B;
             todayPillRes = R.drawable.today_pill_nothing;
+        } else if (frosted) {
+            // Frosted Glass (v1.12.0): white ink on smoked glass,
+            // soft glass red for Sunday, amber glass today pill.
+            inkColor = 0xFFFFFFFF;
+            monthColor = inkColor;
+            saturdayColor = inkColor;
+            sundayColor = 0xFFFF6B6B;
+            todayPillRes = R.drawable.today_pill_frosted;
         }
         // Tile / glyph resources, per theme. Cream and Dark resolve
         // to exactly the resources they used before v1.10.0.
@@ -372,6 +382,25 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             tileWifiOnRes = R.drawable.tile_wifi_on_nothing;
             tileBtOnRes = R.drawable.tile_bt_on_nothing;
             tileTorchOnRes = R.drawable.tile_torch_on_nothing;
+            wifiOnGlyph = R.drawable.icon_wifi_white;
+            btOnGlyph = R.drawable.icon_bluetooth_white;
+            torchOnGlyph = R.drawable.icon_torch_white;
+            wifiOffGlyph = R.drawable.icon_wifi_off_dark;
+            btOffGlyph = R.drawable.icon_bluetooth_off_dark;
+            torchOffGlyph = R.drawable.icon_torch_off_dark;
+            volumeGlyph = R.drawable.icon_volume_dark;
+            volumeOffGlyph = R.drawable.icon_volume_off_dark;
+            bellGlyph = R.drawable.icon_bell_dark;
+            bellOffGlyph = R.drawable.icon_bell_off_dark;
+        } else if (frosted) {
+            // Frosted Glass (v1.12.0): translucent glass off-tiles,
+            // gradient glass on-tiles (emerald/blue/amber) with white
+            // glyphs; off + volume/bell glyphs reuse the Dark theme's
+            // light-on-dark variants, which sit well on smoked glass.
+            tileOffRes = R.drawable.tile_off_frosted;
+            tileWifiOnRes = R.drawable.tile_wifi_on_frosted;
+            tileBtOnRes = R.drawable.tile_bt_on_frosted;
+            tileTorchOnRes = R.drawable.tile_torch_on_frosted;
             wifiOnGlyph = R.drawable.icon_wifi_white;
             btOnGlyph = R.drawable.icon_bluetooth_white;
             torchOnGlyph = R.drawable.icon_torch_white;

@@ -34,6 +34,9 @@ public class QuickLinksToolsWidget extends AppWidgetProvider {
         if (WidgetTheme.THEME_NOTHING.equals(theme)) {
             return R.layout.widget_layout_tools_nothing;
         }
+        if (WidgetTheme.THEME_FROSTED.equals(theme)) {
+            return R.layout.widget_layout_tools_frosted;
+        }
         return R.layout.widget_layout_tools;
     }
 

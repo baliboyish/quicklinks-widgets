@@ -78,9 +78,11 @@ public class SliderActivity extends Activity {
         String theme = widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
                 ? WidgetTheme.getTheme(this, widgetId) : null;
         boolean nothing = WidgetTheme.THEME_NOTHING.equals(theme);
+        boolean frosted = WidgetTheme.THEME_FROSTED.equals(theme);
         boolean dark = WidgetTheme.THEME_DARK.equals(theme)
                 || WidgetTheme.THEME_ARCADE.equals(theme)
-                || nothing;
+                || nothing
+                || frosted;
         if (dark) {
             findViewById(R.id.slider_card).setBackgroundResource(R.drawable.panel_bg_dark);
             title.setTextColor(0xFFF3EEE3);
@@ -102,6 +104,8 @@ public class SliderActivity extends Activity {
             // and fill colours; only the thumb still takes the tint.
             bar.setProgressDrawable(getDrawable(nothing
                     ? (music ? R.drawable.pb_media_nothing : R.drawable.pb_ring_nothing)
+                    : frosted
+                    ? (music ? R.drawable.pb_media_frosted : R.drawable.pb_ring_frosted)
                     : (music ? R.drawable.pb_media_dark : R.drawable.pb_ring_dark)));
         } else {
             bar.setProgressTintList(ColorStateList.valueOf(tint));

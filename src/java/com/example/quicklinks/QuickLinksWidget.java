@@ -39,6 +39,11 @@ public class QuickLinksWidget extends AppWidgetProvider {
         return R.layout.widget_layout_nothing;
     }
 
+    // v1.12.0: Frosted Glassmorphism reskin (the other Gemini pack).
+    protected int getFrostedLayoutRes() {
+        return R.layout.widget_layout_frosted;
+    }
+
     // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0,
     // cupertino/fiesta/arcade added v1.10.0): the per-widget theme
     // stored via WidgetTheme is read at render time; a recognised
@@ -59,6 +64,9 @@ public class QuickLinksWidget extends AppWidgetProvider {
         }
         if (WidgetTheme.THEME_NOTHING.equals(theme)) {
             return getNothingLayoutRes();
+        }
+        if (WidgetTheme.THEME_FROSTED.equals(theme)) {
+            return getFrostedLayoutRes();
         }
         return getLayoutRes();
     }
