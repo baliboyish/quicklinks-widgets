@@ -89,9 +89,13 @@ public class SliderActivity extends Activity {
             valueLabel.setTextColor(0xFFA79E8F);
         }
         if (nothing) {
-            // Nothing OS (v1.11.0): same dark panel, Nothing ink greys.
+            // Nothing OS (v1.11.0): Nothing ink greys.
             title.setTextColor(0xFFF2F2F2);
             valueLabel.setTextColor(0xFF9B9DA3);
+            // v1.14.0: the panel itself goes fully transparent — the
+            // activity window is translucent, so the slider floats
+            // over the home screen just like the widget.
+            findViewById(R.id.slider_card).setBackgroundResource(R.drawable.panel_bg_nothing);
         }
 
         SeekBar bar = findViewById(R.id.slider_bar);

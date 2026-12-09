@@ -274,7 +274,7 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             // crimson today pill; no confetti — the theme is strictly
             // black / grey / red, so Saturday keeps the plain ink.
             inkColor = 0xFFF2F2F2;
-            monthColor = inkColor;
+            monthColor = 0xFFE52421;   // v1.14.0: red month header
             saturdayColor = inkColor;
             sundayColor = 0xFFD94B4B;
             todayPillRes = R.drawable.today_pill_nothing;
@@ -382,9 +382,10 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             tileWifiOnRes = R.drawable.tile_wifi_on_nothing;
             tileBtOnRes = R.drawable.tile_bt_on_nothing;
             tileTorchOnRes = R.drawable.tile_torch_on_nothing;
-            wifiOnGlyph = R.drawable.icon_wifi_white;
-            btOnGlyph = R.drawable.icon_bluetooth_white;
-            torchOnGlyph = R.drawable.icon_torch_white;
+            // v1.14.0: active toggles glow Nothing red.
+            wifiOnGlyph = R.drawable.icon_wifi_nothing;
+            btOnGlyph = R.drawable.icon_bluetooth_nothing;
+            torchOnGlyph = R.drawable.icon_torch_nothing;
             wifiOffGlyph = R.drawable.icon_wifi_off_dark;
             btOffGlyph = R.drawable.icon_bluetooth_off_dark;
             torchOffGlyph = R.drawable.icon_torch_off_dark;

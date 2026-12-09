@@ -8,8 +8,8 @@ dependencies: []
 android:
   target-sdk: 28
   min-sdk: 21
-  version-code: 16
-  version-name: "1.13.0"
+  version-code: 17
+  version-name: "1.14.0"
 
   manifest-path: AndroidManifest.xml
   sources-path: src/java
