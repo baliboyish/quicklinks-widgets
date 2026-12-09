@@ -36,8 +36,13 @@ jobs:
         run: echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
 
       - name: Install termux-builder + android-28 platform jar
+        # Not on PyPI (Termux package built from source) — install from
+        # the upstream git repo, whose setup.py is a plain setuptools
+        # project (entry point: termux-builder).
         run: |
-          pip install termux-builder
+          pip install git+https://github.com/rianprei/termux-builder.git
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
           termux-builder setup --api 28
           termux-builder doctor || true
 
