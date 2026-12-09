@@ -4,7 +4,7 @@ Four Android home-screen widgets in one tiny app, designed and built entirely on
 
 **Designed by [@baliboyish](https://github.com/baliboyish) · Built with Muse AI × CopyPaste Department**
 
-**Current release: v1.9.0** — Cream theme by default, with a per-widget **Dark theme** you can flip from inside the app.
+**Current release: v1.14.0** — Cream theme by default, with seven per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted).
 
 ## The widgets
 
@@ -24,7 +24,7 @@ Five everyday shortcuts in one row: **Tailscale, Termux, Poweramp, Outlook, Gmai
 
 ## Themes
 
-The default look is **Cream** — warm cream panels, ink text, orange today pill. Since v1.9.0 every placed widget can individually switch to **Dark** (near-black panel, ivory text, same accent colors): open the app, find the **Widget Themes** section, and flip each widget between Cream and Dark. It re-renders in place — no removing and re-adding widgets.
+The default look is **Cream** — warm cream panels, ink text, orange today pill. Since v1.9.0 every placed widget can individually switch themes: open the app, find the **Widget Themes** section, and flip each widget between the seven themes — **Cream** (default), **Dark** (near-black panel, ivory text, same accent colors, v1.9.0), **Cupertino**, **Fiesta** and **Arcade** (v1.10.0), **Nothing** (Nothing OS style, v1.11.0), and **Frosted** (frosted glass, v1.12.0). It re-renders in place — no removing and re-adding widgets.
 
 ## The trick that makes the toggles possible
 
@@ -38,13 +38,13 @@ You need Termux (from F-Droid) on an Android phone and [termux-builder](https://
 pkg install termux-builder   # plus its documented setup
 # termux-builder builds against the TARGET platform; for target 28 you also
 # need the official android-28 platform in ~/.termux-builder/sdk/platforms/
-cd quicklinks
+cd quicklinks-widgets
 termux-builder build .
 ```
 
 Then install `.build/quicklinks-debug.apk`. The project signs with a standard Android **debug** keystore (`debug.keystore`, not included in this repo — drop in your own, or let your builder generate one; `project.yml` expects the usual `androiddebugkey` / `android` defaults).
 
-> Note: build outputs (`.build/`, `build/`) are gitignored. The full source is in this repo, including every icon PNG under `src/res/drawable*`.
+> Note: build outputs (`.build/`, `build/`) are gitignored. The full source is in this repo, including every icon PNG under `src/res/drawable/` and `src/res/drawable-nodpi/`.
 
 ## Install (no building)
 
@@ -52,7 +52,7 @@ Grab the APK from [Releases](../../releases), allow "install from unknown source
 
 ## Permissions (and why)
 
-`CHANGE_WIFI_STATE`, `BLUETOOTH`/`BLUETOOTH_ADMIN` — the toggles. `FLASHLIGHT`, `MODIFY_AUDIO_SETTINGS` — torch and volume. `READ_CALENDAR` — only for event dots and the event-days summary, requested in-app when you tap the month title; deny it and everything else still works.
+`ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `ACCESS_NETWORK_STATE`, `BLUETOOTH`/`BLUETOOTH_ADMIN` — the toggles (and reading their state). `FLASHLIGHT`, `MODIFY_AUDIO_SETTINGS` — torch and volume. `READ_CALENDAR` — only for event dots and the event-days summary, requested in-app when you tap the month title; deny it and everything else still works.
 
 ---
 *Born as an "ide gabut" (a random idle idea) on 25 October 2026, live on a home screen the same day.*

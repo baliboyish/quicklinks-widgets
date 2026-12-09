@@ -13,11 +13,12 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
-// Welcome page (2026-10-25): shows the three widgets in the app's own
+// Welcome page (2026-10-25): shows the four widgets in the app's own
 // theme, with short instructions. Since v1.9.0 it also hosts the
 // "Widget Themes" picker: every widget instance currently placed on
-// the home screen gets a theme choice (Cream / Dark, plus Cupertino /
-// Fiesta / Arcade since v1.10.0), stored per appWidgetId via
+// the home screen gets a theme choice (Cream / Dark since v1.9.0,
+// plus Cupertino / Fiesta / Arcade since v1.10.0, Nothing since
+// v1.11.0, and Frosted since v1.12.0), stored per appWidgetId via
 // WidgetTheme and applied immediately by re-rendering that one
 // widget — no need to remove and re-add it.
 public class MainActivity extends Activity {
@@ -33,7 +34,7 @@ public class MainActivity extends Activity {
     private static final int INK = Color.parseColor("#2B2620");
     private static final int MUTED = Color.parseColor("#7A7264");
 
-    // Picker choices, in display order (v1.10.0: five themes).
+    // Picker choices, in display order (seven themes since v1.12.0).
     private static final String[] THEME_VALUES = {
             WidgetTheme.THEME_CREAM, WidgetTheme.THEME_DARK,
             WidgetTheme.THEME_CUPERTINO, WidgetTheme.THEME_FIESTA,
@@ -106,7 +107,7 @@ public class MainActivity extends Activity {
         name.setTextSize(14);
         row.addView(name);
 
-        // One radio button per theme. Five options no longer fit
+        // One radio button per theme. Seven options no longer fit
         // every screen width, so the group rides in a
         // HorizontalScrollView (v1.10.0).
         final int[] buttonIds = new int[THEME_VALUES.length];

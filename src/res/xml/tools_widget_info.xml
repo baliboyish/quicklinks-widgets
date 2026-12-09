@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Quick Tools strip (4x1, 3 cards). No targetCellWidth/Height (API 31
+<!-- Quick Tools strip (4x1, 5 cards). No targetCellWidth/Height (API 31
      attrs break linking against the API 28 platform) and the picker
      label comes from a @string ref — same rules as the other widgets. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"

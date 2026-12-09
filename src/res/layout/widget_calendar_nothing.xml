@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DARK THEME variant of widget_calendar.xml (v1.9.0): dark panel/tiles/bar tracks, ivory text, brightened Sunday #D94B4B, light glyph variants. Semantic ON colours unchanged. -->
+<!-- NOTHING THEME variant of widget_calendar.xml (v1.11.0): dark panel/tiles/bar tracks, ivory text, brightened Sunday #D94B4B, light glyph variants. Semantic ON colours unchanged. -->
 <!-- Beauty Calendar widget layout. Built with the same "safe" rules as the
      working AI Assistant widget: LinearLayout/TextView/ImageView only,
      all backgrounds are drawable files, no shorthand margins, no maxLines.

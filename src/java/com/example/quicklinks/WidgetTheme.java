@@ -15,7 +15,8 @@ import android.content.SharedPreferences;
  * exactly as before. THEME_DARK is implemented since v1.9.0 (dark
  * layout variants of all four widgets, picked in MainActivity's
  * "Widget Themes" section); THEME_CUPERTINO, THEME_FIESTA and
- * THEME_ARCADE are implemented since v1.10.0 (per-theme layout
+ * THEME_ARCADE are implemented since v1.10.0, THEME_NOTHING since
+ * v1.11.0, and THEME_FROSTED since v1.12.0 (per-theme layout
  * variants of all four widgets); light/oled remain reserved names.
  */
 public final class WidgetTheme {
