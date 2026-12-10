@@ -65,28 +65,6 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/btn_deepseek"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
-            android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:background="@drawable/card_deepseek_cupertino"
-            android:padding="5dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_deepseek" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="DeepSeek" android:textColor="#1E3A8A" android:textSize="11sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Technical" android:textColor="#1D4ED8" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Expert" android:textColor="#1D4ED8" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
-                android:background="@drawable/accent_deepseek_cupertino" android:text="" />
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/btn_muse"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -106,6 +84,28 @@
                 android:text="Studio" android:textColor="#BE185D" android:textSize="9sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
                 android:background="@drawable/accent_muse_cupertino" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_deepseek"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/card_deepseek_cupertino"
+            android:padding="5dp">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                android:text="DeepSeek" android:textColor="#1E3A8A" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Technical" android:textColor="#1D4ED8" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Expert" android:textColor="#1D4ED8" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+                android:background="@drawable/accent_deepseek_cupertino" android:text="" />
         </LinearLayout>
 
         <LinearLayout

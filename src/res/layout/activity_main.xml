@@ -391,7 +391,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Tailscale, Termux, Poweramp, Outlook, Gmail"
+                                android:text="Morphe, Termux, GitHub, Outlook, Gmail"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>

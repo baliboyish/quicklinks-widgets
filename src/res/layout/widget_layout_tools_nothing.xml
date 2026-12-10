@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- NOTHING THEME variant of widget_layout_tools.xml (v1.11.0). -->
-<!-- Quicklinks — TOOLS strip (Tailscale / Termux / Poweramp / Outlook /
+<!-- Quicklinks — TOOLS strip (Morphe / Termux / GitHub / Outlook /
      Gmail), 2026-10-28: Outlook + Gmail squeezed in per the user's ask,
      five cards now share the same 4x1 strip. Card-for-card clone of the
      v2 strip pattern (icon, bold name, two centered subtitle lines,
@@ -22,7 +22,7 @@
         android:orientation="horizontal">
 
         <LinearLayout
-            android:id="@+id/btn_tailscale"
+            android:id="@+id/btn_morphe"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -30,17 +30,17 @@
             android:layout_marginRight="1dp"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:background="@drawable/card_tailscale_nothing"
+            android:background="@drawable/card_morphe_nothing"
             android:padding="4dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_tailscale" />
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_morphe" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="Tailscale" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+                android:text="Morphe" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Private" android:textColor="#9B9DA3" android:textSize="8sp" />
+                android:text="Patch" android:textColor="#9B9DA3" android:textSize="8sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Mesh VPN" android:textColor="#9B9DA3" android:textSize="8sp" />
+                android:text="Manager" android:textColor="#9B9DA3" android:textSize="8sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
-                android:background="@drawable/accent_tailscale_nothing" android:text="" />
+                android:background="@drawable/accent_morphe_nothing" android:text="" />
         </LinearLayout>
 
         <LinearLayout
@@ -66,7 +66,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/btn_poweramp"
+            android:id="@+id/btn_github"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -74,17 +74,17 @@
             android:layout_marginRight="1dp"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:background="@drawable/card_poweramp_nothing"
+            android:background="@drawable/card_github_nothing"
             android:padding="4dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_poweramp" />
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_github" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="Poweramp" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
+                android:text="GitHub" android:textColor="#F2F2F2" android:textSize="11sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Music" android:textColor="#9B9DA3" android:textSize="8sp" />
+                android:text="Code" android:textColor="#9B9DA3" android:textSize="8sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Player" android:textColor="#9B9DA3" android:textSize="8sp" />
+                android:text="Hosting" android:textColor="#9B9DA3" android:textSize="8sp" />
             <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="4dp"
-                android:background="@drawable/accent_poweramp_nothing" android:text="" />
+                android:background="@drawable/accent_github_nothing" android:text="" />
         </LinearLayout>
 
         <LinearLayout

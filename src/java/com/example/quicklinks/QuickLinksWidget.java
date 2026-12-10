@@ -78,8 +78,8 @@ public class QuickLinksWidget extends AppWidgetProvider {
             RemoteViews v = new RemoteViews(context.getPackageName(), getLayoutRes(theme));
             setLink(context, v, R.id.btn_chatgpt,  "chatgpt");
             setLink(context, v, R.id.btn_claude,   "claude");
-            setLink(context, v, R.id.btn_deepseek, "deepseek");
             setLink(context, v, R.id.btn_muse,     "muse");
+            setLink(context, v, R.id.btn_deepseek, "deepseek");
             setLink(context, v, R.id.btn_gemini,   "gemini");
             mgr.updateAppWidget(id, v);
         }

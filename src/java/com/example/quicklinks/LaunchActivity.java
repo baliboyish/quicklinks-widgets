@@ -32,18 +32,15 @@ public class LaunchActivity extends Activity {
         } else if ("gemini".equals(target)) {
             pkg = "com.google.android.apps.bard";
             url = "https://gemini.google.com";
-        } else if ("tailscale".equals(target)) {
-            pkg = "com.tailscale.ipn";
-            url = "https://play.google.com/store/apps/details?id=com.tailscale.ipn";
+        } else if ("morphe".equals(target)) {
+            pkg = "app.morphe.manager";
+            url = "https://morphe.app";
         } else if ("termux".equals(target)) {
             pkg = "com.termux";
             url = "https://play.google.com/store/apps/details?id=com.termux";
-        } else if ("poweramp".equals(target)) {
-            // Official Poweramp first; the Proxima build second, so the
-            // card works whichever edition is on the phone.
-            pkg = "com.maxmpz.audioplayer";
-            pkg2 = "com.poweramp.v3.proxima";
-            url = "https://play.google.com/store/apps/details?id=com.maxmpz.audioplayer";
+        } else if ("github".equals(target)) {
+            pkg = "com.github.android";
+            url = "https://github.com";
         } else if ("outlook".equals(target)) {
             pkg = "com.microsoft.office.outlook";
             url = "https://outlook.live.com/mail/";

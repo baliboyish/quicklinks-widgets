@@ -7,8 +7,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
 
-// The "Quick Tools" strip: a 3-card sibling of the AI Assistant strip,
-// launching the user's power apps (Tailscale, Termux, Poweramp). Same
+// The "Quick Tools" strip: a sibling of the AI Assistant strip,
+// launching the user's power apps (Morphe, Termux, GitHub). Same
 // tap plumbing as QuickLinksWidget — every card opens LaunchActivity,
 // which resolves the native app at tap time and falls back gracefully.
 public class QuickLinksToolsWidget extends AppWidgetProvider {
@@ -46,9 +46,9 @@ public class QuickLinksToolsWidget extends AppWidgetProvider {
             String theme = WidgetTheme.getTheme(context, id);
             RemoteViews v = new RemoteViews(context.getPackageName(),
                     getLayoutRes(theme));
-            setLink(context, v, R.id.btn_tailscale, "tailscale");
+            setLink(context, v, R.id.btn_morphe, "morphe");
             setLink(context, v, R.id.btn_termux,    "termux");
-            setLink(context, v, R.id.btn_poweramp,  "poweramp");
+            setLink(context, v, R.id.btn_github,    "github");
             setLink(context, v, R.id.btn_outlook,   "outlook");
             setLink(context, v, R.id.btn_gmail,     "gmail");
             mgr.updateAppWidget(id, v);

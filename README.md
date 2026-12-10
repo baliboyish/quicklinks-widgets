@@ -4,7 +4,7 @@ Four Android home-screen widgets in one tiny app, designed and built entirely on
 
 **Designed by [@baliboyish](https://github.com/baliboyish) · Built with Muse AI × CopyPaste Department**
 
-**Current release: v1.15.0** — redesigned home page (Gallery with live widget previews + **+ Add** pin buttons, **Active** tab with per-widget theme swatches, `?` help sheet). Cream theme by default, with seven per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted).
+**Current release: v1.16.0** — Muse moves ahead of DeepSeek with its blue app icon; Quick Tools now opens **Morphe** and **GitHub** instead of Tailscale and Poweramp. Redesigned home page (Gallery with live widget previews + **+ Add** pin buttons, **Active** tab with per-widget theme swatches, `?` help sheet). Cream theme by default, with seven per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted).
 
 ## The widgets
 
@@ -20,7 +20,7 @@ A real month calendar (month arrows, today pill, event dots from your calendar a
 - Media & ring volume bars that open a floating panel with a **truly draggable slider** (widgets alone can't receive drag gestures, so a tiny activity does it)
 
 ### 4. Quick Tools — Strip (4×1)
-Five everyday shortcuts in one row: **Tailscale, Termux, Poweramp, Outlook, Gmail** — native app if installed, web fallback if not.
+Five everyday shortcuts in one row: **Morphe, Termux, GitHub, Outlook, Gmail** — native app if installed, web fallback if not.
 
 ## Themes
 

@@ -11,10 +11,9 @@
         <package android:name="com.deepseek.chat" />
         <package android:name="com.facebook.aura" />
         <package android:name="com.google.android.apps.bard" />
-        <package android:name="com.tailscale.ipn" />
+        <package android:name="app.morphe.manager" />
         <package android:name="com.termux" />
-        <package android:name="com.maxmpz.audioplayer" />
-        <package android:name="com.poweramp.v3.proxima" />
+        <package android:name="com.github.android" />
         <package android:name="com.microsoft.office.outlook" />
         <package android:name="com.google.android.gm" />
     </queries>

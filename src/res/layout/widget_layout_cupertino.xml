@@ -104,29 +104,6 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/btn_deepseek"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
-            android:orientation="vertical"
-            android:background="@drawable/card_deepseek_cupertino"
-            android:padding="6dp">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_deepseek" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-                android:text="DeepSeek" android:textColor="#1E3A8A" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Technical Expert" android:textColor="#1D4ED8" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
-                android:background="@drawable/accent_deepseek_cupertino" android:text="" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Coding" android:textColor="#1E40AF" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Debugging" android:textColor="#1E40AF" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Research" android:textColor="#1E40AF" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Data" android:textColor="#1E40AF" android:textSize="9sp" />
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/btn_muse"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -147,6 +124,29 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Design" android:textColor="#9D174D" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Video" android:textColor="#9D174D" android:textSize="9sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Inspiration" android:textColor="#9D174D" android:textSize="9sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_deepseek"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:orientation="vertical"
+            android:background="@drawable/card_deepseek_cupertino"
+            android:padding="6dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="DeepSeek" android:textColor="#1E3A8A" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
+                android:text="Technical Expert" android:textColor="#1D4ED8" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+                android:background="@drawable/accent_deepseek_cupertino" android:text="" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Coding" android:textColor="#1E40AF" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Debugging" android:textColor="#1E40AF" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Research" android:textColor="#1E40AF" android:textSize="9sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Data" android:textColor="#1E40AF" android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
