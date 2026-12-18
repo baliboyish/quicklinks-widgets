@@ -44,6 +44,11 @@ public class QuickLinksWidget extends AppWidgetProvider {
         return R.layout.widget_layout_frosted;
     }
 
+    // v1.17.0: Neon theme (matte dark panel, per-brand neon glow).
+    protected int getNeonLayoutRes() {
+        return R.layout.widget_layout_neon;
+    }
+
     // Theme-aware layout hook (scaffolding v1.8.0, Dark live v1.9.0,
     // cupertino/fiesta/arcade added v1.10.0): the per-widget theme
     // stored via WidgetTheme is read at render time; a recognised
@@ -67,6 +72,9 @@ public class QuickLinksWidget extends AppWidgetProvider {
         }
         if (WidgetTheme.THEME_FROSTED.equals(theme)) {
             return getFrostedLayoutRes();
+        }
+        if (WidgetTheme.THEME_NEON.equals(theme)) {
+            return getNeonLayoutRes();
         }
         return getLayoutRes();
     }

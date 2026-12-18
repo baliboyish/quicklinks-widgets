@@ -2,6 +2,7 @@
 <!-- "How to use" bottom-sheet content (redesign v1.15.0). Steps ported
      from the pre-redesign welcome page (activity_main "How to use"). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/help_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/app_card_bg"

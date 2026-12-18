@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neon panel (v1.17.0): matte #121218 -> #0D0D12 with a soft indigo
+     outer glow layer and a violet hairline, static for RemoteViews. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <solid android:color="#336366F1" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp" />
+            <gradient android:startColor="#121218" android:endColor="#0D0D12" android:angle="270" />
+            <stroke android:width="1dp" android:color="#4D6366F1" />
+        </shape>
+    </item>
+</layer-list>

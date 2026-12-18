@@ -21,4 +21,5 @@
     <color name="theme_arcade_bg">#240E47</color>
     <color name="theme_nothing_bg">#111111</color>
     <color name="theme_frosted_bg">#36495E</color>
+    <color name="theme_neon_bg">#0D0D12</color>
 </resources>

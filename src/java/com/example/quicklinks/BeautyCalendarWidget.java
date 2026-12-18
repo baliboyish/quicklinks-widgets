@@ -230,13 +230,17 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
         boolean arcade = WidgetTheme.THEME_ARCADE.equals(theme);
         boolean nothing = WidgetTheme.THEME_NOTHING.equals(theme);
         boolean frosted = WidgetTheme.THEME_FROSTED.equals(theme);
-        boolean themed = cupertino || fiesta || arcade;
+        boolean neon = WidgetTheme.THEME_NEON.equals(theme);
+        // Neon (v1.17.0) joins the "themed" group: its layout carries
+        // the lbl_* tile labels and it gets confetti event colours.
+        boolean themed = cupertino || fiesta || arcade || neon;
         int layoutRes = dark ? R.layout.widget_calendar_dark
                 : cupertino ? R.layout.widget_calendar_cupertino
                 : fiesta ? R.layout.widget_calendar_fiesta
                 : arcade ? R.layout.widget_calendar_arcade
                 : nothing ? R.layout.widget_calendar_nothing
                 : frosted ? R.layout.widget_calendar_frosted
+                : neon ? R.layout.widget_calendar_neon
                 : R.layout.widget_calendar;
         int inkColor = dark ? 0xFFF3EEE3 : 0xFF2B2620;
         int sundayColor = dark ? 0xFFEE6C4A : 0xFFE05237;
@@ -286,6 +290,17 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             saturdayColor = inkColor;
             sundayColor = 0xFFFF6B6B;
             todayPillRes = R.drawable.today_pill_frosted;
+        } else if (neon) {
+            // Neon (v1.17.0): near-white ink on matte #0D0D12,
+            // indigo-periwinkle month, electric-blue Saturday,
+            // rose Sunday, brand-neon confetti event days.
+            inkColor = 0xFFF4F4F8;
+            monthColor = 0xFFA5B4FC;
+            saturdayColor = 0xFF38BDF8;
+            sundayColor = 0xFFFB7185;
+            confetti = new int[]{0xFF10B981, 0xFFF97316, 0xFFA855F7, 0xFF38BDF8};
+            todayPillRes = R.drawable.today_pill_neon;
+            todayDotColor = 0xFFA855F7;
         }
         // Tile / glyph resources, per theme. Cream and Dark resolve
         // to exactly the resources they used before v1.10.0.
@@ -412,6 +427,29 @@ public class BeautyCalendarWidget extends AppWidgetProvider {
             volumeOffGlyph = R.drawable.icon_volume_off_dark;
             bellGlyph = R.drawable.icon_bell_dark;
             bellOffGlyph = R.drawable.icon_bell_off_dark;
+        } else if (neon) {
+            // Neon (v1.17.0): matte off-tiles with a hairline border,
+            // deep brand-gradient on-tiles with neon strokes and
+            // white glyphs; off + volume/bell glyphs reuse the Dark
+            // theme's light-on-dark variants.
+            tileOffRes = R.drawable.tile_off_neon;
+            tileWifiOnRes = R.drawable.tile_wifi_on_neon;
+            tileBtOnRes = R.drawable.tile_bt_on_neon;
+            tileTorchOnRes = R.drawable.tile_torch_on_neon;
+            wifiOnGlyph = R.drawable.icon_wifi_white;
+            btOnGlyph = R.drawable.icon_bluetooth_white;
+            torchOnGlyph = R.drawable.icon_torch_white;
+            wifiOffGlyph = R.drawable.icon_wifi_off_dark;
+            btOffGlyph = R.drawable.icon_bluetooth_off_dark;
+            torchOffGlyph = R.drawable.icon_torch_off_dark;
+            volumeGlyph = R.drawable.icon_volume_dark;
+            volumeOffGlyph = R.drawable.icon_volume_off_dark;
+            bellGlyph = R.drawable.icon_bell_dark;
+            bellOffGlyph = R.drawable.icon_bell_off_dark;
+            labelOffColor = 0xFF9CA3AF;
+            wifiLabelOnColor = 0xFF6EE7B7;
+            btLabelOnColor = 0xFF7DD3FC;
+            torchLabelOnColor = 0xFFFCD34D;
         }
         RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);

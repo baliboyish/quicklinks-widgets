@@ -1,44 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FIESTA THEME variant (v1.10.0), generated from the Cream layout: per-theme panel/card/accent drawables and text colours. -->
-<!-- Quicklinks AI Assistant — STRIP variant v2, 2026-10-25 (mock A4,
-     user-approved). Per card: icon, name, subtitle — and Gemini gets one
-     extra centered line, "Search", directly under "Google AI" (no bullet),
-     exactly where a second subtitle line would sit. That keeps every
-     card's stack the same height, so all five accent strips line up.
-     Header and feature lists remain guillotined. Same button IDs as
-     widget_layout.xml; tap wiring inherited via QuickLinksStripWidget.
-     Content ≈ 93dp tall: place at 4x2 or stretch the 4x1 slot taller. -->
+<!-- AI Assistant Strip FIESTA variant, v1.17.0 declutter: icon + short label only (no
+     subtexts/taglines), borderless cells floating on the panel with a
+     pressed-state feedback drawable, icon+label center-middle. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:background="@drawable/bg_card_fiesta"
     android:padding="6dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
 
         <LinearLayout
             android:id="@+id/btn_chatgpt"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:background="@drawable/card_chatgpt_fiesta"
-            android:padding="5dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_chatgpt" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_chatgpt" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="ChatGPT" android:textColor="#064E3B" android:textSize="11sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="General" android:textColor="#0F7656" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Assistant" android:textColor="#0F7656" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_chatgpt_fiesta" android:text="" />
         </LinearLayout>
 
@@ -47,20 +32,16 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:background="@drawable/card_claude_fiesta"
-            android:padding="5dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_claude" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_claude" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="Claude" android:textColor="#7F1D1D" android:textSize="11sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Deep" android:textColor="#B91C1C" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Reasoning" android:textColor="#B91C1C" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_claude_fiesta" android:text="" />
         </LinearLayout>
 
@@ -69,20 +50,16 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:background="@drawable/card_muse_fiesta"
-            android:padding="5dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_muse" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-                android:text="Muse AI" android:textColor="#701A75" android:textSize="11sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Creative" android:textColor="#A21CAF" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Studio" android:textColor="#A21CAF" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_muse" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="Muse" android:textColor="#701A75" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_muse_fiesta" android:text="" />
         </LinearLayout>
 
@@ -91,20 +68,16 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:background="@drawable/card_deepseek_fiesta"
-            android:padding="5dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_deepseek" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="DeepSeek" android:textColor="#1E3A8A" android:textSize="11sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Technical" android:textColor="#1D4ED8" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Expert" android:textColor="#1D4ED8" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_deepseek_fiesta" android:text="" />
         </LinearLayout>
 
@@ -113,22 +86,16 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:gravity="center_horizontal"
-            android:background="@drawable/card_gemini_fiesta"
-            android:padding="5dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/icon_gemini" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/icon_gemini" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="Gemini" android:textColor="#78350F" android:textSize="11sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Google AI" android:textColor="#B45309" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Search" android:textColor="#B45309" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_gemini_fiesta" android:text="" />
         </LinearLayout>
-
-    </LinearLayout>
 </LinearLayout>

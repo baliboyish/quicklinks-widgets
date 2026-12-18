@@ -16,8 +16,9 @@ import android.content.SharedPreferences;
  * layout variants of all four widgets, picked in MainActivity's
  * "Widget Themes" section); THEME_CUPERTINO, THEME_FIESTA and
  * THEME_ARCADE are implemented since v1.10.0, THEME_NOTHING since
- * v1.11.0, and THEME_FROSTED since v1.12.0 (per-theme layout
- * variants of all four widgets); light/oled remain reserved names.
+ * v1.11.0, THEME_FROSTED since v1.12.0, and THEME_NEON since
+ * v1.17.0 (per-theme layout variants of all four widgets);
+ * light/oled remain reserved names.
  */
 public final class WidgetTheme {
 
@@ -28,6 +29,7 @@ public final class WidgetTheme {
     public static final String THEME_ARCADE = "arcade";       // v1.10.0
     public static final String THEME_NOTHING = "nothing";     // v1.11.0
     public static final String THEME_FROSTED = "frosted";     // v1.12.0
+    public static final String THEME_NEON = "neon";           // v1.17.0
     public static final String THEME_LIGHT = "light"; // reserved, not rendered yet
     public static final String THEME_OLED = "oled";   // reserved, not rendered yet
 

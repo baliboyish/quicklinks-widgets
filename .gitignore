@@ -12,3 +12,6 @@ gen/
 *.dex
 classes.jar
 *.flata
+
+# Manual VM build intermediates (contains a keystore copy)
+.build-manual/
