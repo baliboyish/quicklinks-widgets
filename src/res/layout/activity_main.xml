@@ -57,7 +57,7 @@
             android:id="@+id/btn_help"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:background="@drawable/app_card_bg"
+            android:background="@drawable/app_btn_help"
             android:gravity="center"
             android:text="?"
             android:textColor="@color/text_primary"
@@ -65,40 +65,52 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Segmented tabs: Gallery | Active -->
-    <LinearLayout
+    <!-- Segmented tabs: Gallery | Active, with a sliding pill
+         (v1.17.0 micro-interaction; MainActivity animates tab_pill) -->
+    <FrameLayout
+        android:id="@+id/segmented_track"
         android:layout_width="match_parent"
         android:layout_height="44dp"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
         android:layout_marginBottom="12dp"
         android:background="@drawable/app_segmented_track"
-        android:orientation="horizontal"
         android:padding="4dp">
 
-        <TextView
-            android:id="@+id/tab_gallery"
+        <View
+            android:id="@+id/tab_pill"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/app_segmented_active"
-            android:gravity="center"
-            android:text="Gallery"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:background="@drawable/app_segmented_active" />
 
-        <TextView
-            android:id="@+id/tab_active"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Active (0)"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tab_gallery"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Gallery"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tab_active"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Active (0)"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
 
     <!-- Scrollable content -->
     <ScrollView
@@ -121,6 +133,245 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
+
+                <!-- Preview theme swatches (v1.17.0): pick a theme and
+                     every Gallery preview flips to it -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Preview theme"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_cream"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_cream_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Cream"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_dark"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_dark_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Dark"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_cupertino"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_cupertino_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Cupertino"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_fiesta"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_fiesta_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Fiesta"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_arcade"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_arcade_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Arcade"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_nothing"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_nothing_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Nothing"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_frosted"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_frosted_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Frosted"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gallery_swatch_neon"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/app_swatch_normal"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <View
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/app_swatch_circle"
+                        android:backgroundTint="@color/theme_neon_bg" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Neon"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                    </LinearLayout>
+                </HorizontalScrollView>
 
                 <!-- Card 1: AI Assistant (full) -->
                 <LinearLayout
@@ -201,8 +452,8 @@
                         android:background="@drawable/app_wallpaper_stage"
                         android:padding="14dp">
 
-                        <include
-                            layout="@layout/widget_layout"
+                        <FrameLayout
+                            android:id="@+id/preview_ai_full"
                             android:layout_width="match_parent"
                             android:layout_height="205dp" />
                     </FrameLayout>
@@ -287,8 +538,8 @@
                         android:background="@drawable/app_wallpaper_stage"
                         android:padding="14dp">
 
-                        <include
-                            layout="@layout/widget_layout_strip"
+                        <FrameLayout
+                            android:id="@+id/preview_ai_strip"
                             android:layout_width="match_parent"
                             android:layout_height="118dp" />
                     </FrameLayout>
@@ -352,8 +603,8 @@
                         android:background="@drawable/app_wallpaper_stage"
                         android:padding="14dp">
 
-                        <include
-                            layout="@layout/preview_calendar"
+                        <FrameLayout
+                            android:id="@+id/preview_calendar_box"
                             android:layout_width="match_parent"
                             android:layout_height="248dp" />
                     </FrameLayout>
@@ -417,8 +668,8 @@
                         android:background="@drawable/app_wallpaper_stage"
                         android:padding="14dp">
 
-                        <include
-                            layout="@layout/widget_layout_tools"
+                        <FrameLayout
+                            android:id="@+id/preview_tools"
                             android:layout_width="match_parent"
                             android:layout_height="118dp" />
                     </FrameLayout>

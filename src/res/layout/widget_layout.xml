@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Quicklinks concept layout — FULL-LOOK variant, 2026-10-25.
-     Everything the concept has: header with sparkle + chevron, card icons
-     (ImageView PNGs in src/res/drawable/), accent strip under each subtitle
-     (a TextView backed by an accent_* drawable — the <View> bar from the
-     failed first attempt is NOT used), and the four feature lines per card.
-     Backgrounds are all drawable files (bg_card + card_*), IDs unchanged,
-     so QuickLinksWidget.java needs NO change.
-     Height: with feature lists this wants more than a strict 4x2 — place it
-     and drag it taller on the launcher (as on the current home screen). -->
+<!-- AI Assistant full CREAM variant, v1.17.0 declutter: header title only
+     (tagline removed), per cell icon + short label + accent bar (no
+     subtitles, no feature bullets), borderless cells floating on the
+     panel with pressed-state feedback, icon+label center-middle. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@drawable/bg_card"
-    android:padding="8dp">
+    android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,22 +19,14 @@
         <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/icon_spark" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginLeft="6dp"
             android:text="AI Assistant"
             android:textColor="#2B2620"
             android:textSize="14sp"
             android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginLeft="8dp"
-            android:text="Different Minds. Different Strengths."
-            android:textColor="#7A7264"
-            android:textSize="10sp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -53,7 +40,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:orientation="horizontal">
 
         <LinearLayout
@@ -61,22 +48,17 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:background="@drawable/card_chatgpt"
-            android:padding="6dp">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_chatgpt" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/icon_chatgpt" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="ChatGPT" android:textColor="#2B2620" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="General Assistant" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_chatgpt" android:text="" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Writing" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Ideas" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Coding" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Learning" android:textColor="#7A7264" android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -84,22 +66,17 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:background="@drawable/card_claude"
-            android:padding="6dp">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_claude" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/icon_claude" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="Claude" android:textColor="#2B2620" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Deep Reasoning" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_claude" android:text="" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Analysis" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Long Form" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Safety" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Thinking" android:textColor="#7A7264" android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -107,22 +84,17 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:background="@drawable/card_muse"
-            android:padding="6dp">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_muse" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-                android:text="Muse AI" android:textColor="#2B2620" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Creative Studio" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/icon_muse" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="Muse" android:textColor="#2B2620" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_muse" android:text="" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Image" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Design" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Video" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Inspiration" android:textColor="#7A7264" android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -130,22 +102,17 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:background="@drawable/card_deepseek"
-            android:padding="6dp">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_deepseek" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="DeepSeek" android:textColor="#2B2620" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Technical Expert" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_deepseek" android:text="" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Coding" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Debugging" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Research" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Data" android:textColor="#7A7264" android:textSize="9sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -153,23 +120,17 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
             android:orientation="vertical"
-            android:background="@drawable/card_gemini"
-            android:padding="6dp">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/icon_gemini" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:background="@drawable/cell_press_light"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/icon_gemini" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
                 android:text="Gemini" android:textColor="#2B2620" android:textSize="12sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp"
-                android:text="Google AI" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
                 android:background="@drawable/accent_gemini" android:text="" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Search" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Real-time" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Multimodal" android:textColor="#7A7264" android:textSize="9sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="• Google tools" android:textColor="#7A7264" android:textSize="9sp" />
         </LinearLayout>
-
     </LinearLayout>
 </LinearLayout>

@@ -4,15 +4,15 @@ Four Android home-screen widgets in one tiny app, designed and built entirely on
 
 **Designed by [@baliboyish](https://github.com/baliboyish) · Built with Muse AI × CopyPaste Department**
 
-**Current release: v1.16.0** — Muse moves ahead of DeepSeek with its blue app icon; Quick Tools now opens **Morphe** and **GitHub** instead of Tailscale and Poweramp. Redesigned home page (Gallery with live widget previews + **+ Add** pin buttons, **Active** tab with per-widget theme swatches, `?` help sheet). Cream theme by default, with seven per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted).
+**Current release: v1.17.0** — decluttered widgets (icon + short label only, no subtexts or taglines, borderless cells floating on the panel), the new eighth **Neon** theme (matte dark panel, per-brand neon glow), Gallery preview theme swatches with a 3D flip, and companion-app micro-interactions (sliding segmented pill, swatch press/ring, "+ Add" checkmark morph, rolling Active counter, swipe-to-dismiss help sheet, themed slider panel with tick marks). Cream theme by default, with eight per-widget themes you can flip from inside the app (Cream, Dark, Cupertino, Fiesta, Arcade, Nothing, Frosted, Neon).
 
 ## The widgets
 
-### 1. AI Assistant — "Different Minds. Different Strengths."
-Five cards that open the native apps (with a web fallback if an app isn't installed): **ChatGPT, Claude, DeepSeek, Muse AI, Gemini** — each with its icon, tagline, accent color and feature list.
+### 1. AI Assistant
+Five borderless cells that open the native apps (with a web fallback if an app isn't installed): **ChatGPT, Claude, Muse, DeepSeek, Gemini** — icon, short label and accent line only, decluttered in v1.17.0.
 
 ### 2. AI Assistant — Strip (4×1)
-The slim edition: icons, names, taglines, and one accent line per card, in a single row. (Gemini carries a tiny extra "Search" line, because of course it does.)
+The slim edition: icon, name and one accent line per cell, in a single row.
 
 ### 3. Beauty Calendar
 A real month calendar (month arrows, today pill, event dots from your calendar after a one-time permission tap, plus a summary line counting the month's event days) plus **Quick Controls**:
@@ -24,7 +24,7 @@ Five everyday shortcuts in one row: **Morphe, Termux, GitHub, Outlook, Gmail** �
 
 ## Themes
 
-The default look is **Cream** — warm cream panels, ink text, orange today pill. Since v1.9.0 every placed widget can individually switch themes: open the app, find the **Widget Themes** section, and flip each widget between the seven themes — **Cream** (default), **Dark** (near-black panel, ivory text, same accent colors, v1.9.0), **Cupertino**, **Fiesta** and **Arcade** (v1.10.0), **Nothing** (Nothing OS style, v1.11.0), and **Frosted** (frosted glass, v1.12.0). It re-renders in place — no removing and re-adding widgets.
+The default look is **Cream** — warm cream panels, ink text, orange today pill. Since v1.9.0 every placed widget can individually switch themes: open the app, find the **Widget Themes** section, and flip each widget between the eight themes — **Cream** (default), **Dark** (near-black panel, ivory text, same accent colors, v1.9.0), **Cupertino**, **Fiesta** and **Arcade** (v1.10.0), **Nothing** (Nothing OS style, v1.11.0), **Frosted** (frosted glass, v1.12.0), and **Neon** (matte #0D0D12 panel with per-brand neon glow, v1.17.0). The Gallery tab previews every theme with a flip animation before you commit. It re-renders in place — no removing and re-adding widgets.
 
 ## The trick that makes the toggles possible
 

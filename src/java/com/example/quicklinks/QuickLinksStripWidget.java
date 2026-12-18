@@ -39,4 +39,9 @@ public class QuickLinksStripWidget extends QuickLinksWidget {
     protected int getFrostedLayoutRes() {
         return R.layout.widget_layout_strip_frosted;
     }
+
+    @Override
+    protected int getNeonLayoutRes() {
+        return R.layout.widget_layout_strip_neon;
+    }
 }

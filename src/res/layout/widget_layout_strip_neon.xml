@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AI Assistant Strip NEON variant, v1.17.0 declutter: icon + short label only (no
+     subtexts/taglines), borderless cells floating on the panel with a
+     pressed-state feedback drawable, icon+label center-middle. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_card_neon"
+    android:padding="6dp">
+
+        <LinearLayout
+            android:id="@+id/btn_chatgpt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/cell_press_dark"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/glow_chatgpt_neon" android:padding="7dp" android:src="@drawable/icon_chatgpt" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="ChatGPT" android:textColor="#6EE7B7" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
+                android:background="@drawable/accent_chatgpt_neon" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_claude"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/cell_press_dark"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/glow_claude_neon" android:padding="7dp" android:src="@drawable/icon_claude" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="Claude" android:textColor="#FDBA74" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
+                android:background="@drawable/accent_claude_neon" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_muse"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/cell_press_dark"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/glow_muse_neon" android:padding="7dp" android:src="@drawable/icon_muse" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="Muse" android:textColor="#A5B4FC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
+                android:background="@drawable/accent_muse_neon" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_deepseek"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/cell_press_dark"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/glow_deepseek_neon" android:padding="7dp" android:src="@drawable/icon_deepseek" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="DeepSeek" android:textColor="#7DD3FC" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
+                android:background="@drawable/accent_deepseek_neon" android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_gemini"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/cell_press_dark"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/glow_gemini_neon" android:padding="7dp" android:src="@drawable/icon_gemini" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:maxLines="1" android:ellipsize="end"
+                android:text="Gemini" android:textColor="#C4B5FD" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="24dp" android:layout_height="3dp" android:layout_marginTop="6dp"
+                android:background="@drawable/accent_gemini_neon" android:text="" />
+        </LinearLayout>
+</LinearLayout>
